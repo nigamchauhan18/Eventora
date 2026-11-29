@@ -5,6 +5,7 @@ import "../../assets/UserLogin.css";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
+import API from "../../api/axiosInstance";
 
 function UserLogin() {
   const [showPassword, setShowPassword] = useState(false);
@@ -12,34 +13,41 @@ function UserLogin() {
   const userDash = useNavigate();
   const { register, reset, handleSubmit, formState: { errors } } = useForm();
 
-  const onSubmit = (data) => {
+  const onSubmit = async (data) => {
     try {
-      const storedUser = localStorage.getItem("eventoraUser");
-      if (!storedUser) {
-        toast.error("No account found. Please create account first.");
+      const response = await API.get('/eventoraUser');
+      let users = response.data;
+
+      if (!Array.isArray(users) || users.length === 0) {
+        toast.error("No account found. Please create an account first.");
         return;
       }
-      const user = JSON.parse(storedUser);
 
-      const emailMatch = user.email === data.email;
-      const passwordMatch = user.password === data.password;
-      
-      if (!emailMatch || !passwordMatch) {
+      const existingUser = users.find((user) =>
+        user.email === data.email && user.password === data.password
+      );
+
+      if (!existingUser) {
         toast.error("Invalid email or password.");
-        return; 
+        return;
       }
+
       const loginUser = {
-        email: data.email,
+        id: existingUser.id,
+        fullName: existingUser.fullName,
+        email: existingUser.email,
+        phone: existingUser.phone,
         isLoggedIn: true
       };
-      localStorage.setItem("eventoraLogin", JSON.stringify(loginUser));
+      await API.post('/eventoraLogin', loginUser);
+
       toast.success("Login successful! Welcome to Eventora.");
       reset();
       setTimeout(() => {
         userDash("/user-dashboard");
       }, 1500);
     } catch (error) {
-      console.error("Login failed:", error);
+      console.error("Login failed:", error.response?.data || error.message);
       toast.error("Something went wrong. Please try again."); 
     }
   }

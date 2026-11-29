@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import "../../../assets/BookingGraph.css";
+import API from "../../../api/axiosInstance";
+import { toast } from "react-toastify";
 
 import {
   PieChart,
@@ -15,9 +17,17 @@ const COLORS = ["#7952e8", "#f2a541", "#e76575"];
 const BookingGraph = () => {
   const [bookings, setBookings] = useState([]);
 
+  const fetchBookingDetails = async () => {
+    try {
+      const savedBookings = await API.get("/eventoraBookings");
+      setBookings(savedBookings.data);
+    } catch (error) {
+      console.error("Bookings API Error:", error);
+      toast.error("Unable to load Bookings Graph.");
+    }
+  }
   useEffect(() => {
-    const savedBookings = JSON.parse(localStorage.getItem("eventoraBookings")) || [];
-    setBookings(savedBookings);
+    fetchBookingDetails();
   }, []);
 
   const totalBookings = bookings.length;

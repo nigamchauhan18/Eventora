@@ -18,7 +18,7 @@ const ExploreEvents = () => {
   const [events, setEvents] = useState([]);
   const [search, setSearch] = useState("");
   const [activeCategory, setActiveCategory] = useState("All Events");
-  const [wishlist, setWishlist] = useState(JSON.parse(localStorage.getItem('wishlist')) || []);
+  const [wishlist, setWishlist] = useState([]);
 
   const eventsAPI = async () => {
     await API.get("/events").then((response) => {
@@ -29,16 +29,30 @@ const ExploreEvents = () => {
     eventsAPI();
   }, []);
 
-  const handleWishlist  = (event) => {
-     let updatedWishlist = [];
-     const exists = wishlist.find((item) => item.id === event.id);
-     if (exists) {
-      updatedWishlist = wishlist.filter((item) => item.id !== event.id);
-     } else {
-      updatedWishlist = wishlist.concat(event);
-     }
-     setWishlist(updatedWishlist);
-     localStorage.setItem("wishlist", JSON.stringify(updatedWishlist));
+  const fetchWishlist = async () => {
+    try {
+      const response = await API.get("/wishlist");
+      setWishlist(response.data);
+    } catch (error) {
+      console.error("Wishlist API Error:", error);
+    }
+  };
+  useEffect(() => {
+    fetchWishlist();
+  }, []);
+
+  const handleWishlist  = async (event) => {
+    try {
+      const exists = wishlist.find((item) => item.id === event.id);
+      if (exists) {
+        await API.delete(`/wishlist/${event.id}`);
+      } else {
+        await API.post('/wishlist', event);
+      }
+      fetchWishlist();
+    } catch (error) {
+      console.log('Wishlist API Error:', error);
+    }
   }
 
   const filterEvents = events.filter((event) => {

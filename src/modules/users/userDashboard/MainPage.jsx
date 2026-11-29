@@ -8,45 +8,165 @@ import API from "../../../api/axiosInstance";
 
 const MainPage = () => {
   const [events, setEvents] = useState([]);
+  const [bookings, setBookings] = useState([]);
+  const [wishlists, setWishlists] = useState([]);
+  const [user, setUser] = useState({});
+  const [loading, setLoading] = useState(true);
 
+  const fetchUserDetails = async () => {
+    try {
+      const response = await API.get("/eventoraLogin");
+      setUser(response.data[0] || {});
+    } catch (error) {
+      console.error("Error fetching user details:", error);
+      setUser({});
+    }
+  };
+  
   const fetchEvents = async () => {
     try {
-      const response = await API.get('/events');
-      setEvents(response.data);
+      const response = await API.get("/events");
+      setEvents(Array.isArray(response.data) ? response.data : []);
     } catch (error) {
       console.error("Error fetching events:", error);
       setEvents([]);
-    } 
-  }
+    }
+  };
+
+  const fetchBookings = async () => {
+    try {
+      const response = await API.get("/eventoraBookings");
+      setBookings(Array.isArray(response.data) ? response.data : []);
+    } catch (error) {
+      console.error("Error fetching bookings:", error);
+      setBookings([]);
+    }
+  };
+
+  const fetchWishlist = async () => {
+    try {
+      const response = await API.get("/wishlist");
+      setWishlists(Array.isArray(response.data) ? response.data : []);
+    } catch (error) {
+      console.error("Error fetching wishlist:", error);
+      setWishlists([]);
+    }
+  };
+
   useEffect(() => {
-    fetchEvents();
+    const loadDashboardData = async () => {
+      setLoading(true);
+      try {
+        await Promise.all([fetchEvents(), fetchBookings(), fetchWishlist(), fetchUserDetails()]);
+      } finally {
+        setLoading(false);
+      }
+    };
+    loadDashboardData();
   }, []);
+
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  const formatDate = (date) => {
+    if (!date) return "Date not available";
+    const eventDate = new Date(date + "T00:00:00");
+    if (isNaN(eventDate.getTime())) {
+      return "Date not available";
+    }
+    return eventDate.toLocaleDateString("en-IN", {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+    });
+  };
+
+  const upcomingEventsData = events.filter((event) => {
+      if (!event.date) return false;
+      const eventDate = new Date(event.date + "T00:00:00");
+      return !isNaN(eventDate.getTime()) && eventDate >= today;
+    }).sort((a, b) => new Date(a.date) - new Date(b.date));
+
+  const featuredEvents = upcomingEventsData.slice(0, 3);
+
+  const upcomingEvents = upcomingEventsData.slice(0, 3).map((event) => {
+    const eventDate = new Date(event.date + "T00:00:00");
+    return {
+      ...event,
+      day: String(eventDate.getDate()).padStart(2, "0"),
+      month: eventDate
+        .toLocaleDateString("en-IN", { month: "short" })
+        .toUpperCase(),
+      formattedDate: formatDate(event.date),
+    };
+  });
+
+  const categories = [
+    ...new Map(
+      events
+        .filter((event) => event.category)
+        .map((event) => [event.category.toLowerCase(), event.category]),
+    ).values(),
+  ].map((name) => {
+    const categoryIcons = {
+      music: { icon: "bi-music-note-beamed", color: "pink" },
+      technology: { icon: "bi-cpu", color: "purple" },
+      business: { icon: "bi-briefcase", color: "orange" },
+      "art & culture": { icon: "bi-palette", color: "green" },
+      wedding: { icon: "bi-heart", color: "pink" },
+      "food & drink": { icon: "bi-cup-hot", color: "blue" },
+      "health & fitness": { icon: "bi-heart-pulse", color: "green" },
+      workshop: { icon: "bi-easel", color: "purple" },
+      entertainment: { icon: "bi-stars", color: "pink" },
+      sports: { icon: "bi-trophy", color: "orange" },
+      education: { icon: "bi-book", color: "blue" },
+    };
+
+    const category = categoryIcons[name.toLowerCase()] || {
+      icon: "bi-calendar-event",
+      color: "purple",
+    };
+
+    return {
+      name, ...category,
+    };
+  });
+
+  const attendedEvents = bookings.filter((booking) => {
+    const bookingDate = booking.eventDate || booking.date || booking.event?.date;
+    const status = booking.bookingStatus?.toLowerCase();
+    if (!bookingDate || status !== "confirmed") {
+      return false;
+    }
+    const eventDate = new Date(bookingDate + "T00:00:00");
+    return !isNaN(eventDate.getTime()) && eventDate < today;
+  });
 
   const stats = [
     {
       title: "Upcoming Events",
-      value: "12",
+      value: loading ? "..." : upcomingEventsData.length,
       icon: "bi-calendar-event",
       color: "purple",
       change: "Ready to explore",
     },
     {
       title: "My Bookings",
-      value: "08",
+      value: loading ? "..." : bookings.length,
       icon: "bi-ticket-perforated",
       color: "pink",
       change: "Your event tickets",
     },
     {
       title: "Wishlist",
-      value: "06",
+      value: loading ? "..." : wishlists.length,
       icon: "bi-heart",
       color: "orange",
       change: "Saved favorites",
     },
     {
       title: "Events Attended",
-      value: "15",
+      value: loading ? "..." : attendedEvents.length,
       icon: "bi-check-circle",
       color: "green",
       change: "Great memories made",
@@ -84,76 +204,6 @@ const MainPage = () => {
     },
   ];
 
-  const featuredEvents = [
-    {
-      id: 1,
-      title: "Global Tech Summit 2026",
-      category: "Technology",
-      date: "Nov 08, 2026",
-      location: "New Delhi",
-      price: "₹999",
-      image:
-        "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=700",
-    },
-    {
-      id: 2,
-      title: "Music & Beats Festival",
-      category: "Entertainment",
-      date: "Nov 15, 2026",
-      location: "Mumbai",
-      price: "₹799",
-      image:
-        "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=700",
-    },
-    {
-      id: 3,
-      title: "Creative Design Workshop",
-      category: "Workshop",
-      date: "Nov 22, 2026",
-      location: "Bangalore",
-      price: "₹499",
-      image:
-        "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=700",
-    },
-  ];
-
-  const upcomingEvents = [
-    {
-      id: 1,
-      day: "08",
-      month: "NOV",
-      title: "Global Tech Summit 2026",
-      time: "10:00 AM",
-      location: "New Delhi",
-    },
-    {
-      id: 2,
-      day: "15",
-      month: "NOV",
-      title: "Music & Beats Festival",
-      time: "06:00 PM",
-      location: "Mumbai",
-    },
-    {
-      id: 3,
-      day: "22",
-      month: "NOV",
-      title: "Creative Design Workshop",
-      time: "02:00 PM",
-      location: "Bangalore",
-    },
-  ];
-
-  const categories = [
-    { name: "Music", icon: "bi-music-note-beamed", color: "pink" },
-    { name: "Technology", icon: "bi-cpu", color: "purple" },
-    { name: "Business", icon: "bi-briefcase", color: "orange" },
-    { name: "Art & Culture", icon: "bi-palette", color: "green" },
-    { name: "Wedding", icon: "bi-heart", color: "pink" },
-    { name: "Food & Drink", icon: "bi-cup-hot", color: "blue" },
-    { name: "Health & Fitness", icon: "bi-heart-pulse", color: "green" },
-  ];
-
   return (
     <main className="eventora-dashboard">
       <section className="dashboard-welcome">
@@ -162,18 +212,15 @@ const MainPage = () => {
             <i className="bi bi-stars"></i>
             WELCOME TO EVENTORA
           </span>
-
           <h1>
-            Hello, Eventora!
+            Hello, {user.fullName?.split(" ")[0] || "Event Explorer"}!
             <br />
             <span>Ready for something amazing?</span>
           </h1>
-
           <p>
             Discover exciting experiences, find your favorite events, and create
             unforgettable memories with Eventora.
           </p>
-
           <div className="dashboard-welcome-actions">
             <Link
               to="/user-dashboard/explore-events"
@@ -182,7 +229,6 @@ const MainPage = () => {
               Explore Events
               <i className="bi bi-arrow-right"></i>
             </Link>
-
             <Link
               to="/user-dashboard/calendar"
               className="dashboard-secondary-btn"
@@ -192,12 +238,10 @@ const MainPage = () => {
             </Link>
           </div>
         </div>
-
         <div className="dashboard-welcome-illustration">
           <div className="dashboard-illustration-circle">
             <i className="bi bi-calendar-heart-fill"></i>
           </div>
-
           <div className="dashboard-floating-card floating-card-one">
             <i className="bi bi-ticket-perforated-fill"></i>
             <div>
@@ -205,7 +249,6 @@ const MainPage = () => {
               <span>Start your journey</span>
             </div>
           </div>
-
           <div className="dashboard-floating-card floating-card-two">
             <i className="bi bi-stars"></i>
             <div>
@@ -213,7 +256,6 @@ const MainPage = () => {
               <span>Something exciting awaits</span>
             </div>
           </div>
-
           <span className="dashboard-decoration decoration-a"></span>
           <span className="dashboard-decoration decoration-b"></span>
         </div>
@@ -225,22 +267,18 @@ const MainPage = () => {
             <div className={`dashboard-stat-icon ${item.color}`}>
               <i className={`bi ${item.icon}`}></i>
             </div>
-
             <div className="dashboard-stat-info">
               <span>{item.title}</span>
               <h3>{item.value}</h3>
               <small>{item.change}</small>
             </div>
-
             <i className="bi bi-three-dots dashboard-stat-menu"></i>
           </div>
         ))}
       </section>
 
-      {/* Events Categories & Booking Overview */}
       <section className="dashboard-overview-section">
         <div className="row g-4">
-          {/* Events Categories */}
           <div className="col-md-6">
             <div className="dashboard-overview-card">
               <div className="eventora-category-header">
@@ -248,10 +286,8 @@ const MainPage = () => {
                   <span className="eventora-section-label">
                     DISCOVER YOUR INTERESTS
                   </span>
-
                   <h2>Explore Event Categories</h2>
                 </div>
-
                 <Link
                   to="/user-dashboard/explore-events"
                   className="eventora-explore-all-btn"
@@ -260,12 +296,10 @@ const MainPage = () => {
                   <i className="bi bi-arrow-up-right"></i>
                 </Link>
               </div>
-
               <EventsCategories />
             </div>
           </div>
 
-          {/* Booking Overview */}
           <div className="col-md-6">
             <div className="dashboard-overview-card">
               <BookingGraph />
@@ -282,7 +316,6 @@ const MainPage = () => {
             <p>Everything you need, just one click away.</p>
           </div>
         </div>
-
         <div className="dashboard-quick-grid">
           {quickActions.map((item) => (
             <Link
@@ -293,12 +326,10 @@ const MainPage = () => {
               <div className={`dashboard-quick-icon ${item.color}`}>
                 <i className={`bi ${item.icon}`}></i>
               </div>
-
               <div>
                 <h3>{item.title}</h3>
                 <p>{item.description}</p>
               </div>
-
               <i className="bi bi-arrow-up-right dashboard-quick-arrow"></i>
             </Link>
           ))}
@@ -312,7 +343,6 @@ const MainPage = () => {
             <h2>Featured Events</h2>
             <p>Explore some of the most exciting upcoming experiences.</p>
           </div>
-
           <Link
             to="/user-dashboard/explore-events"
             className="dashboard-view-all"
@@ -321,56 +351,63 @@ const MainPage = () => {
             <i className="bi bi-arrow-right"></i>
           </Link>
         </div>
-
         <div className="dashboard-featured-grid">
-          {featuredEvents.map((event) => (
-            <article className="dashboard-event-card" key={event.id}>
-              <div className="dashboard-event-image">
-                <img src={event.image} alt={event.title} />
-
-                <span className="dashboard-event-category">
-                  {event.category}
-                </span>
-
-                <button
-                  type="button"
-                  className="dashboard-event-heart"
-                  aria-label={`Save ${event.title}`}
-                >
-                  <i className="bi bi-heart"></i>
-                </button>
-              </div>
-
-              <div className="dashboard-event-details">
-                <h3>{event.title}</h3>
-
-                <p>
-                  <i className="bi bi-calendar3"></i>
-                  {event.date}
-                </p>
-
-                <p>
-                  <i className="bi bi-geo-alt"></i>
-                  {event.location}
-                </p>
-
-                <div className="dashboard-event-bottom">
-                  <div>
-                    <span>Starting from</span>
-                    <strong>{event.price}</strong>
-                  </div>
-
-                  <Link
-                    to={`/user-dashboard/explore-events/event-details/${event.id}`}
-                    className="dashboard-event-btn"
+          {loading ? (
+            <p>Loading featured events...</p>
+          ) : featuredEvents.length > 0 ? (
+            featuredEvents.map((event) => (
+              <article className="dashboard-event-card" key={event.id}>
+                <div className="dashboard-event-image">
+                  <img
+                    src={
+                      event.image ||
+                      "https://placehold.co/700x450?text=Eventora"
+                    }
+                    alt={event.title}
+                  />
+                  <span className="dashboard-event-category">
+                    {event.category}
+                  </span>
+                  <button
+                    type="button"
+                    className="dashboard-event-heart"
+                    aria-label={`Save ${event.title}`}
                   >
-                    Explore
-                    <i className="bi bi-arrow-right"></i>
-                  </Link>
+                    <i className="bi bi-heart"></i>
+                  </button>
                 </div>
-              </div>
-            </article>
-          ))}
+                <div className="dashboard-event-details">
+                  <h3>{event.title}</h3>
+                  <p>
+                    <i className="bi bi-calendar3"></i>
+                    {formatDate(event.date)}
+                  </p>
+                  <p>
+                    <i className="bi bi-geo-alt"></i>
+                    {event.location}
+                  </p>
+                  <div className="dashboard-event-bottom">
+                    <div>
+                      <span>Starting from</span>
+                      <strong>
+                        {event.currency || "₹"}
+                        {Number(event.price || 0).toLocaleString("en-IN")}
+                      </strong>
+                    </div>
+                    <Link
+                      to={`/user-dashboard/explore-events/event-details/${event.id}`}
+                      className="dashboard-event-btn"
+                    >
+                      Explore
+                      <i className="bi bi-arrow-right"></i>
+                    </Link>
+                  </div>
+                </div>
+              </article>
+            ))
+          ) : (
+            <p>No upcoming events available right now.</p>
+          )}
         </div>
       </section>
 
@@ -381,37 +418,43 @@ const MainPage = () => {
               <span className="dashboard-section-label">SAVE THE DATE</span>
               <h2>Upcoming Events</h2>
             </div>
-
             <Link to="/user-dashboard/calendar" className="dashboard-text-link">
               View Calendar
             </Link>
           </div>
-
           <div className="dashboard-upcoming-list">
-            {upcomingEvents.map((event) => (
-              <div className="dashboard-upcoming-item" key={event.id}>
-                <div className="dashboard-upcoming-date">
-                  <strong>{event.day}</strong>
-                  <span>{event.month}</span>
+            {loading ? (
+              <p>Loading upcoming events...</p>
+            ) : upcomingEvents.length > 0 ? (
+              upcomingEvents.map((event) => (
+                <div className="dashboard-upcoming-item" key={event.id}>
+                  <div className="dashboard-upcoming-date">
+                    <strong>{event.day}</strong>
+                    <span>{event.month}</span>
+                  </div>
+                  <div className="dashboard-upcoming-info">
+                    <h3>{event.title}</h3>
+                    <p>
+                      <i className="bi bi-clock"></i>
+                      {event.time || "Time not available"}
+                    </p>
+                    <p>
+                      <i className="bi bi-geo-alt"></i>
+                      {event.location || "Location not available"}
+                    </p>
+                  </div>
+                  <Link
+                    to={`/user-dashboard/explore-events/event-details/${event.id}`}
+                    className="dashboard-upcoming-arrow"
+                    aria-label={`View ${event.title}`}
+                  >
+                    <i className="bi bi-arrow-up-right"></i>
+                  </Link>
                 </div>
-
-                <div className="dashboard-upcoming-info">
-                  <h3>{event.title}</h3>
-
-                  <p>
-                    <i className="bi bi-clock"></i>
-                    {event.time}
-                  </p>
-
-                  <p>
-                    <i className="bi bi-geo-alt"></i>
-                    {event.location}
-                  </p>
-                </div>
-
-                <i className="bi bi-arrow-up-right dashboard-upcoming-arrow"></i>
-              </div>
-            ))}
+              ))
+            ) : (
+              <p>No upcoming events available.</p>
+            )}
           </div>
         </div>
 
@@ -424,7 +467,6 @@ const MainPage = () => {
               <h2>Categories</h2>
             </div>
           </div>
-
           <div className="dashboard-category-grid">
             {categories.map((item) => (
               <Link
@@ -435,11 +477,13 @@ const MainPage = () => {
                 <div className={`dashboard-category-icon ${item.color}`}>
                   <i className={`bi ${item.icon}`}></i>
                 </div>
-
                 <span>{item.name}</span>
                 <i className="bi bi-arrow-up-right"></i>
               </Link>
             ))}
+            {categories.length === 0 && !loading && (
+              <p>No categories available.</p>
+            )}
           </div>
         </div>
       </section>
@@ -448,12 +492,10 @@ const MainPage = () => {
         <div className="dashboard-bottom-banner-icon">
           <i className="bi bi-calendar-heart-fill"></i>
         </div>
-
         <div>
           <h2>Every great memory starts somewhere.</h2>
           <p>Find your next favorite experience with Eventora.</p>
         </div>
-
         <Link to="/user-dashboard/explore-events">
           Find Your Next Event
           <i className="bi bi-arrow-right"></i>

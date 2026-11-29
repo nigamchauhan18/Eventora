@@ -1,4 +1,25 @@
 {
+  "eventoraUser": [
+    {
+      "fullName": "Nigam Chauhan",
+      "email": "nigamchauhan@gmail.com",
+      "phone": "9033225700",
+      "password": "nigam999",
+      "confirmPassword": "nigam999",
+      "terms": true,
+      "id": 1
+    },
+    {
+      "fullName": "Nikhil Chauhan",
+      "email": "nikhilchauhan@gmail.com",
+      "phone": "8055225790",
+      "password": "nikhil111",
+      "confirmPassword": "nikhil111",
+      "terms": true,
+      "id": 2
+    }
+  ],
+  "eventoraLogin": [],
   "events": [
     {
       "id": 1,
@@ -1164,6 +1185,300 @@
         "Winter Festival"
       ],
       "id": 21
+    }
+  ],
+  "feedbacks": [
+    {
+      "id": 1795942968173,
+      "name": "Nigam Chauhan",
+      "rating": 5,
+      "category": "Overall Experience",
+      "experience": "Excited",
+      "message": "Nice.",
+      "date": "2026-11-29"
+    },
+    {
+      "id": 1795943167348,
+      "name": "Nikhil Chauhan",
+      "rating": 3,
+      "category": "Website Design",
+      "experience": "Happy",
+      "message": "Okay Okay",
+      "date": "2026-11-29"
+    },
+    {
+      "id": 1795945508198,
+      "name": "Nigam Chauhan",
+      "rating": 5,
+      "category": "Event Booking",
+      "experience": "Happy",
+      "message": "Good Experience",
+      "date": "2026-11-29"
+    }
+  ],
+  "wishlist": [
+    {
+      "id": 2,
+      "title": "Future of Technology Summitt",
+      "category": "Technology",
+      "date": "2026-11-20",
+      "time": "10:00 AM",
+      "endTime": "5:00 PM",
+      "location": "Bengaluru, Karnataka",
+      "venue": "Bangalore International Exhibition Centre",
+      "address": "Tumkur Road, Bengaluru, Karnataka, India",
+      "price": 999,
+      "currency": "INR",
+      "image": "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&q=80",
+      "shortDescription": "Explore emerging technologies and innovations shaping the digital future.",
+      "description": "Discover artificial intelligence, cloud computing, robotics, software innovation, and digital transformation through expert talks, demonstrations, and collaborative discussions.",
+      "organizer": {
+        "name": "Eventora Tech Events",
+        "email": "technology@example.com",
+        "phone": "+91 90000 10002"
+      },
+      "duration": "7 hours",
+      "capacity": 2000,
+      "availableTickets": 650,
+      "highlights": [
+        "Technology keynote sessions",
+        "AI demonstrations",
+        "Industry networking",
+        "Innovation showcases"
+      ],
+      "facilities": [
+        "Wi-Fi",
+        "Parking",
+        "Lunch area",
+        "Restrooms"
+      ],
+      "ageLimit": "16+",
+      "ticketTypes": [
+        {
+          "name": "Standard Pass",
+          "price": 999
+        },
+        {
+          "name": "Professional Pass",
+          "price": 1999
+        }
+      ],
+      "bookingOpen": true,
+      "cancellationPolicy": "Refunds are subject to the event cancellation policy.",
+      "tags": [
+        "Technology",
+        "AI",
+        "Innovation",
+        "Networking"
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Creative Arts Exhibition",
+      "category": "Art & Culture",
+      "date": "2026-11-22",
+      "time": "11:00 AM",
+      "endTime": "6:00 PM",
+      "location": "New Delhi, Delhi",
+      "venue": "National Gallery of Modern Art",
+      "address": "Jaipur House, India Gate, New Delhi, India",
+      "price": 499,
+      "currency": "INR",
+      "image": "https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=900&q=80",
+      "shortDescription": "Discover inspiring paintings, sculptures, and contemporary artwork.",
+      "description": "Explore a curated exhibition of paintings, sculptures, contemporary art, and creative installations. Meet fellow art enthusiasts and discover different artistic styles.",
+      "organizer": {
+        "name": "Eventora Arts Collective",
+        "email": "arts@example.com",
+        "phone": "+91 90000 10003"
+      },
+      "duration": "7 hours",
+      "capacity": 800,
+      "availableTickets": 300,
+      "highlights": [
+        "Art exhibitions",
+        "Contemporary paintings",
+        "Sculpture displays",
+        "Artist interactions"
+      ],
+      "facilities": [
+        "Visitor assistance",
+        "Restrooms",
+        "Accessibility support",
+        "Refreshment area"
+      ],
+      "ageLimit": "All ages",
+      "ticketTypes": [
+        {
+          "name": "General Entry",
+          "price": 499
+        },
+        {
+          "name": "Guided Tour",
+          "price": 799
+        }
+      ],
+      "bookingOpen": true,
+      "cancellationPolicy": "Refunds are subject to the event cancellation policy.",
+      "tags": [
+        "Art",
+        "Painting",
+        "Culture",
+        "Exhibition"
+      ]
+    },
+    {
+      "id": 1,
+      "title": "Neon Nights Music Festival",
+      "category": "Music",
+      "date": "2026-11-15",
+      "time": "6:00 PM",
+      "endTime": "11:00 PM",
+      "location": "Mumbai, Maharashtra",
+      "venue": "Jio World Garden",
+      "address": "Bandra Kurla Complex, Mumbai, Maharashtra, India",
+      "price": 1499,
+      "currency": "INR",
+      "image": "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=900&q=80",
+      "shortDescription": "An electrifying music festival featuring live performances and DJs.",
+      "description": "Experience an unforgettable evening of live music, talented performers, energetic DJs, spectacular lighting, and an exciting festival atmosphere.",
+      "organizer": {
+        "name": "Eventora Music Productions",
+        "email": "music@example.com",
+        "phone": "+91 90000 10001"
+      },
+      "duration": "5 hours",
+      "capacity": 1300,
+      "availableTickets": 1200,
+      "highlights": [
+        "Live music performances",
+        "Professional DJ sets",
+        "Stage lighting",
+        "Food stalls"
+      ],
+      "facilities": [
+        "Parking",
+        "Food stalls",
+        "First aid",
+        "Restrooms",
+        "Wi-Fi"
+      ],
+      "ageLimit": "18+",
+      "ticketTypes": [
+        {
+          "name": "General Admission",
+          "price": 1499
+        },
+        {
+          "name": "VIP Pass",
+          "price": 2999
+        }
+      ],
+      "bookingOpen": true,
+      "cancellationPolicy": "Refunds are subject to the event cancellation policy.",
+      "tags": [
+        "Live Music",
+        "Festival",
+        "DJ",
+        "Entertainment"
+      ]
+    }
+  ],
+  "eventoraBookings": [
+    {
+      "bookingId": 1795946722932,
+      "eventId": 1,
+      "eventName": "Neon Nights Music Festival",
+      "eventDate": "2026-11-15",
+      "eventTime": "6:00 PM",
+      "eventLocation": "Mumbai, Maharashtra",
+      "venue": "Jio World Garden",
+      "fullName": "Nigam Chauhan",
+      "email": "chauhannigam662@gmail.com",
+      "phone": "8077225763",
+      "ticketType": "VIP Pass",
+      "tickets": 4,
+      "pricePerTicket": 2999,
+      "totalPrice": 11996,
+      "bookingDate": "2026-11-29T10:05:22.932Z",
+      "bookingStatus": "Cancelled",
+      "id": 1
+    },
+    {
+      "bookingId": 1795947509616,
+      "eventId": 3,
+      "eventName": "Creative Arts Exhibition",
+      "eventDate": "2026-11-22",
+      "eventTime": "11:00 AM",
+      "eventLocation": "New Delhi, Delhi",
+      "venue": "National Gallery of Modern Art",
+      "fullName": "Nigam Chauhan",
+      "email": "chauhannigam662@gmail.com",
+      "phone": "8077225763",
+      "ticketType": "Guided Tour",
+      "tickets": 23,
+      "pricePerTicket": 799,
+      "totalPrice": 18377,
+      "bookingDate": "2026-11-29T10:18:29.616Z",
+      "bookingStatus": "Cancelled",
+      "id": 2
+    },
+    {
+      "bookingId": 1795947727186,
+      "eventId": 5,
+      "eventName": "Royal Garden Wedding Showcase",
+      "eventDate": "2026-12-01",
+      "eventTime": "4:00 PM",
+      "eventLocation": "Jaipur, Rajasthan",
+      "venue": "Fairmont Jaipur",
+      "fullName": "Nigam Chauhan",
+      "email": "chauhannigam662@gmail.com",
+      "phone": "8077225763",
+      "ticketType": "Couple Pass",
+      "tickets": 48,
+      "pricePerTicket": 1299,
+      "totalPrice": 62352,
+      "bookingDate": "2026-11-29T10:22:07.186Z",
+      "bookingStatus": "Cancelled",
+      "id": 3
+    },
+    {
+      "bookingId": 1795948123571,
+      "eventId": 10,
+      "eventName": "Digital Marketing Conference",
+      "eventDate": "2026-12-11",
+      "eventTime": "9:00 AM",
+      "eventLocation": "Ahmedabad, Gujarat",
+      "venue": "Gujarat University Convention Centre",
+      "fullName": "Nigam Chauhan",
+      "email": "chauhannigam662@gmail.com",
+      "phone": "8077225763",
+      "ticketType": "Professional Pass",
+      "tickets": 3,
+      "pricePerTicket": 2499,
+      "totalPrice": 7497,
+      "bookingDate": "2026-11-29T10:28:43.571Z",
+      "bookingStatus": "Cancelled",
+      "id": 4
+    },
+    {
+      "bookingId": 1795977673933,
+      "eventId": 11,
+      "eventName": "Indie Rock Live Concert",
+      "eventDate": "2026-12-13",
+      "eventTime": "7:30 PM",
+      "eventLocation": "Mumbai, Maharashtra",
+      "venue": "Phoenix Marketcity",
+      "fullName": "Nigam Chauhan",
+      "email": "chauhannigam662@gmail.com",
+      "phone": "8077225763",
+      "ticketType": "Front Stage",
+      "tickets": 4,
+      "pricePerTicket": 2199,
+      "totalPrice": 8796,
+      "bookingDate": "2026-11-29T18:41:13.933Z",
+      "bookingStatus": "Pending",
+      "id": 5
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

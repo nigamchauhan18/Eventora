@@ -2,6 +2,7 @@ import { useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import "../../assets/Sidebar.css";
 import { toast } from "react-toastify";
+import API from "../../api/axiosInstance";
 
 function Sidebar() {
   const [collapsed, setCollapsed] = useState(false);
@@ -62,12 +63,16 @@ function Sidebar() {
     },
   ];
 
-  const handleLogout = () => {
-    setTimeout(() => {
-      localStorage.removeItem('eventoraLogin');
-      toast.error('Logout Successfully!');
-      welcome('/');
-    }, 700);
+  const handleLogout = async () => {
+    const response = await API.get("/eventoraLogin");
+
+    const loginData = response.data.find((item) => item.isLoggedIn === true);
+
+    if (loginData) {
+      await API.delete(`/eventoraLogin/${loginData.id}`);
+    }
+    toast.error('Logout Successfully!');
+    welcome('/');
     closeMobileSidebar();
   };
 

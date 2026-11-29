@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "../../../assets/Feedback.css";
+import API from "../../../api/axiosInstance";
 
 const Feedbacks = () => {
   const [rating, setRating] = useState(0);
@@ -9,12 +10,54 @@ const Feedbacks = () => {
   const [message, setMessage] = useState("");
   const [success, setSuccess] = useState("");
 
-  const [feedbacks, setFeedbacks] = useState(JSON.parse(localStorage.getItem("eventoraFeedbacks")) || []);
+  const [feedbacks, setFeedbacks] = useState([]);
+  const [user, setUser] = useState(null);
 
-  const storedUser = JSON.parse(localStorage.getItem("eventoraUser") || "null");
-  const userName = storedUser.fullName || "Eventora User";
+  const fetchUser = async () => {
+    try {
+      const loginResponse = await API.get("/eventoraLogin");
+      const loginData = loginResponse.data.find((item) =>
+        item.isLoggedIn === true
+      );
+      if (!loginData) {
+        console.log("No logged-in user found.");
+        return;
+      }
+      const userResponse = await API.get("/eventoraUser");
 
-  const handleSubmit = (e) => {
+      const userDetails = userResponse.data.find((item) =>
+        item.email?.trim().toLowerCase() ===
+        loginData.email?.trim().toLowerCase()
+      );
+
+      if (userDetails) {
+        setUser(userDetails);
+      } else {
+        console.log("User details not found.");
+      }
+    } catch (error) {
+      console.error("Eventora Login API Error:", error);
+    }
+  };
+  useEffect(() => {
+    fetchUser();
+  }, []);
+
+  const userName = user?.fullName || "Eventora User";
+
+  const fetchFeedbacks = async () => {
+    try {
+      const response = await API.get("/feedbacks");
+      setFeedbacks(response.data);
+    } catch (error) {
+      console.error("Feedback API Error:", error);
+    }
+  };
+  useEffect(() => {
+    fetchFeedbacks();
+  }, []);
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     if (rating === 0) {
@@ -37,9 +80,8 @@ const Feedbacks = () => {
       message: message.trim(),
       date: new Date().toISOString().split('T')[0],
     };
-    const updatedFeedbacks = [newFeedback, ...feedbacks];
-    setFeedbacks(updatedFeedbacks);    
-    localStorage.setItem("eventoraFeedbacks", JSON.stringify(updatedFeedbacks));
+    await API.post('/feedbacks', newFeedback);
+    fetchFeedbacks();
     
     setRating(0);
     setHoverRating(0);
@@ -59,9 +101,8 @@ const Feedbacks = () => {
   const averageRating = feedbacks.length > 0 ? (totalRating / feedbacks.length).toFixed(1) : '0.0';
 
   const deleteFeedback = (id) => {
-    const updatedFeedbacks = feedbacks.filter((item) => item.id !== id);
-    setFeedbacks(updatedFeedbacks);
-    localStorage.setItem("eventoraFeedbacks", JSON.stringify(updatedFeedbacks));
+    API.delete(`/feedbacks/${id}`);
+    fetchFeedbacks();
   };
 
   const formatDate = (date) => {

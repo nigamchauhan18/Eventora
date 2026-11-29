@@ -35,7 +35,7 @@ const Event = () => {
   );
   const totalPrice = pricePerTicket * Number(bookingData.tickets || 0);
 
-  const handleBookingSubmit = (e) => {
+  const handleBookingSubmit = async (e) => {
     e.preventDefault();
 
     if (!selectedTicket && ticketTypes.length > 0) {
@@ -61,11 +61,8 @@ const Event = () => {
       bookingDate: new Date().toISOString(),
       bookingStatus: "Pending",
     };
-
-    const existingBookings =
-      JSON.parse(localStorage.getItem("eventoraBookings")) || [];
-    existingBookings.push(booking);
-    localStorage.setItem("eventoraBookings", JSON.stringify(existingBookings));
+    
+    await API.post('/eventoraBookings', booking);
 
     toast.success("Your booking has been confirmed!");
 

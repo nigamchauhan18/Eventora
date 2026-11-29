@@ -5,6 +5,7 @@ import "../../assets/UserRegister.css";
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 import { toast } from "react-toastify";
+import API from "../../api/axiosInstance";
 
 function UserRegister() {
   const [showPassword, setShowPassword] = useState(false);
@@ -14,10 +15,9 @@ function UserRegister() {
 
   const { register, watch, reset, handleSubmit, formState: { errors } } = useForm();
 
-  const onSubmit = (data) => {
+  const onSubmit = async (data) => {
     try {
-      console.log("Registration Data:", data);
-      localStorage.setItem("eventoraUser", JSON.stringify(data));
+      await API.post('/eventoraUser', data);
       toast.success("Account created successfully!");
       reset();
       setTimeout(() => {

@@ -5,6 +5,7 @@ import "../../assets/ForgotPassword.css";
 import { useForm } from "react-hook-form";
 import { useNavigate } from 'react-router-dom';
 import { toast } from "react-toastify";
+import API from "../../api/axiosInstance";
 
 function ForgotPassword() {
    const [showPassword, setShowPassword] = useState(false);
@@ -13,23 +14,21 @@ function ForgotPassword() {
 
    const { register, handleSubmit, reset, formState: { errors } } = useForm();
    
-   const onSubmit = (data) => {
+   const onSubmit = async (data) => {
     try {
-      const storedUser = localStorage.getItem("eventoraUser");
+      const response = await API.get(`/eventoraUser?email=${encodeURIComponent(data.email)}`);
 
-      if (!storedUser) {
-        toast.error("No registered account found.");
-        return;
-      }
-      const user = JSON.parse(storedUser);
-      const emailMatch = user.email === data.email;
-      if (!emailMatch) {
+      const existingUser = response.data[0];
+
+      if (!existingUser) {
         toast.error("Email address is not registered.");
         return;
       }
-      user.password = data.password;
-      user.confirmPassword = data.password;
-      localStorage.setItem("eventoraUser", JSON.stringify(user));
+
+      await API.patch(`/eventoraUser/${existingUser.id}`, {
+        password: data.password,
+        confirmPassword: data.password,
+      });
       toast.success("Password changed successfully!");
       reset();
       setTimeout(() => {

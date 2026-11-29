@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "../../../assets/Settings.css";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
+import API from "../../../api/axiosInstance";
 
 const Settings = () => {
   const navigate = useNavigate();
@@ -14,40 +15,101 @@ const Settings = () => {
     { id: "security", icon: "bi-shield-lock", label: "Security" },
   ];
 
-  const [user, setUser] = useState(JSON.parse(localStorage.getItem('eventoraUser')));
+  const [user, setUser] = useState(null);
+  const [loginData, setLoginData] = useState(null);
 
   const [formData, setFormData] = useState({
-    fullName: user.fullName,
-    email: user.email,
-    phone: user.phone,
+    fullName: "",
+    email: "",
+    phone: "",
   });
+
+  const fetchUserDetails = async () => {
+    try {
+      const loginResponse = await API.get("/eventoraLogin");
+      const activeLogin = loginResponse.data.find(
+        (item) => item.isLoggedIn === true,
+      );
+
+      if (!activeLogin) {
+        navigate("/user-login");
+        return;
+      }
+      setLoginData(activeLogin);
+
+      const userResponse = await API.get("/eventoraUser");
+      const userDetails = userResponse.data.find(
+        (item) =>
+          item.email?.trim().toLowerCase() ===
+          activeLogin.email?.trim().toLowerCase(),
+      );
+
+      if (userDetails) {
+        setUser(userDetails);
+        setFormData({
+          fullName: userDetails.fullName || "",
+          email: userDetails.email || "",
+          phone: userDetails.phone || "",
+        });
+      } else {
+        toast.error("User details not found.");
+      }
+    } catch (error) {
+      console.error("User Details API Error:", error);
+      toast.error("Unable to load user details.");
+    }
+  };
+
+  useEffect(() => {
+    fetchUserDetails();
+  }, []);
 
   const handleChange = (e) => {
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value
+      [e.target.name]: e.target.value,
     });
-  }
+  };
 
-  const handleSaveProfile = (e) => {
+  const handleSaveProfile = async (e) => {
     e.preventDefault();
 
-    const updatedUser = {
-      ...user, ...formData
+    if (!user) {
+      toast.error("User details not found.");
+      return;
     }
-    localStorage.setItem("eventoraUser", JSON.stringify(updatedUser));
-    setUser(updatedUser);
-    toast.success("Profile updated successfully!");
-  }
+
+    try {
+      const response = await API.patch(`/eventoraUser/${user.id}`, {
+        fullName: formData.fullName.trim(),
+        email: formData.email.trim(),
+        phone: formData.phone.trim(),
+      });
+      const updatedUser = response.data;
+      setUser(updatedUser);
+
+      if (loginData) {
+        const loginResponse = await API.patch(`/eventoraLogin/${loginData.id}`, {
+          fullName: updatedUser.fullName,
+          email: updatedUser.email,
+        });
+        setLoginData(loginResponse.data);
+      }
+      toast.success("Profile updated successfully!");
+    } catch (error) {
+      console.error("Profile Update Error:", error);
+      toast.error("Unable to update profile. Please try again.");
+    }
+  };
 
   const [showCurrentPassword, setShowCurrentPassword] = useState(false);
   const [showNewPassword, setShowNewPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   const [passwordData, setPasswordData] = useState({
-    currentPassword: '',
-    newPassword: '',
-    confirmPassword: '',
+    currentPassword: "",
+    newPassword: "",
+    confirmPassword: "",
   });
 
   const handlePasswordChange = (e) => {
@@ -55,54 +117,56 @@ const Settings = () => {
       ...passwordData,
       [e.target.name]: e.target.value,
     });
-  }
+  };
 
-  const handleChangePassword = (e) => {
+  const handleChangePassword = async (e) => {
     e.preventDefault();
-
+  
     if (!passwordData.currentPassword || !passwordData.newPassword || !passwordData.confirmPassword) {
-      toast.error('Please fill in all password fields.');
+      toast.error("Please fill in all password fields.");
       return;
     }
-
-    if (passwordData.currentPassword !== user.password) {
-      toast.error('Current password is incorrect.');
+  
+    if (passwordData.currentPassword !== user?.password) {
+      toast.error("Current password is incorrect.");
       return;
     }
-
+  
     if (passwordData.newPassword.length < 6) {
-      toast.error('New Password must contain at least 6 characters.');
+      toast.error("New password must contain at least 6 characters.");
       return;
     }
-
+  
     if (passwordData.newPassword === passwordData.currentPassword) {
-      toast.error('New password must be different from current password.');
+      toast.error("New password must be different from current password.");
       return;
     }
-
+  
     if (passwordData.newPassword !== passwordData.confirmPassword) {
-      toast.error('New password and confirm password do not match.');
+      toast.error("New password and confirm password do not match.");
       return;
     }
-
-    const updatedUser = {
-      ...user,
-      password: passwordData.newPassword,
-      confirmPassword: passwordData.newPassword,
+  
+    try {
+      const response = await API.patch(`/eventoraUser/${user.id}`, {
+        password: passwordData.newPassword,
+        confirmPassword: passwordData.newPassword,
+      });
+      setUser(response.data);
+  
+      setPasswordData({
+        currentPassword: "",
+        newPassword: "",
+        confirmPassword: "",
+      });
+  
+      setShowPasswordForm(false);
+      toast.success("Password changed successfully!");
+    } catch (error) {
+      console.error("Password Update Error:", error);
+      toast.error("Unable to update password. Please try again.");
     }
-
-    localStorage.setItem('eventoraUser', JSON.stringify(updatedUser));
-    setUser(updatedUser);
-
-    setPasswordData({
-      currentPassword: '',
-      newPassword: '',
-      confirmPassword: '',
-    });
-
-    setShowPasswordForm(false);
-    toast.success('Password changed successfully!');
-  }
+  };
 
   return (
     <div className="settings-page">
@@ -176,11 +240,12 @@ const Settings = () => {
                 </div>
 
                 <div className="settings-profile-preview">
-                  <div className="settings-avatar">{formData.fullName.charAt(0).toUpperCase() || 'U'}
+                  <div className="settings-avatar">
+                    {formData.fullName?.charAt(0).toUpperCase() || "U"}
                   </div>
 
                   <div>
-                    <h4>{formData.fullName || 'Eventora User'}</h4>
+                    <h4>{formData.fullName || "Eventora User"}</h4>
                     <span>Eventora User</span>
                   </div>
                 </div>
@@ -284,12 +349,13 @@ const Settings = () => {
                     onClick={() => {
                       setShowPasswordForm(!showPasswordForm);
                       setPasswordData({
-                        currentPassword: '',
-                        newPassword: '',
-                        confirmPassword: '',
+                        currentPassword: "",
+                        newPassword: "",
+                        confirmPassword: "",
                       });
                     }}
-                  >{showPasswordForm ? "Cancel" : "Change"}
+                  >
+                    {showPasswordForm ? "Cancel" : "Change"}
                   </button>
                 </div>
 
@@ -324,7 +390,9 @@ const Settings = () => {
                             className={`bi ${
                               showCurrentPassword ? "bi-eye-slash" : "bi-eye"
                             } password-eye`}
-                            onClick={() => setShowCurrentPassword(!showCurrentPassword)}                       
+                            onClick={() =>
+                              setShowCurrentPassword(!showCurrentPassword)
+                            }
                           ></i>
                         </div>
                       </div>
@@ -341,7 +409,7 @@ const Settings = () => {
                             name="newPassword"
                             value={passwordData.newPassword}
                             onChange={handlePasswordChange}
-                            placeholder="Enter new password"                            
+                            placeholder="Enter new password"
                           />
 
                           <i
@@ -391,9 +459,9 @@ const Settings = () => {
                           onClick={() => {
                             setShowPasswordForm(false);
                             setPasswordData({
-                              currentPassword: '',
-                              newPassword: '',
-                              confirmPassword: '',
+                              currentPassword: "",
+                              newPassword: "",
+                              confirmPassword: "",
                             });
                           }}
                         >

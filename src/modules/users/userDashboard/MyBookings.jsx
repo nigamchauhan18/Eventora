@@ -1,13 +1,23 @@
 import { useEffect, useState } from "react";
 import BookingCard from "./BookingCard";
 import "../../../assets/MyBookings.css";
+import API from "../../../api/axiosInstance";
+import { toast } from "react-toastify";
 
 const MyBookings = () => {
   const [bookings, setBookings] = useState([]);
 
+  const fetchBookingsDetails = async () => {
+    try {
+      const savedBookings = await API.get("/eventoraBookings");
+      setBookings(savedBookings.data);
+    } catch (error) {
+      console.error("Bookings API Error:", error);
+      toast.error("Unable to load bookings.");
+    }
+  };
   useEffect(() => {
-    const savedBookings = JSON.parse(localStorage.getItem("eventoraBookings")) || [];
-    setBookings(savedBookings);
+    fetchBookingsDetails();
   }, []);
 
   const totalBookings = bookings.length;
@@ -28,13 +38,34 @@ const MyBookings = () => {
 
   const formatPrice = (price) => Number(price).toLocaleString("en-IN");
 
-  const handleCancelBooking = (bookingId) => {
-    const updatedBookings = bookings.map((booking) =>
-      booking.bookingId === bookingId ? { ...booking, bookingStatus: "Cancelled" } : booking
-  );
-  localStorage.setItem("eventoraBookings", JSON.stringify(updatedBookings));
-  setBookings(updatedBookings);
-};
+  const handleCancelBooking = async (bookingId) => {
+    try {
+      const selectedBooking = bookings.find((booking) =>
+        booking.bookingId === bookingId
+      );
+
+      if (!selectedBooking) {
+        toast.error("Booking not found.");
+        return;
+      }
+
+      if (selectedBooking.bookingStatus === "Cancelled") {
+        toast.info("This booking is already cancelled.");
+        return;
+      }
+
+      await API.patch(`/eventoraBookings/${selectedBooking.id}`, {
+        bookingStatus: "Cancelled",
+      });
+      setBookings((prevBookings) => prevBookings.map((booking) =>
+        booking.bookingId === bookingId ? { ...booking, bookingStatus: "Cancelled" } : booking)
+      );
+      toast.success("Booking cancelled successfully!");
+    } catch (error) {
+      console.error("Cancel Booking Error:", error);
+      toast.error("Unable to cancel booking.");
+    }
+  };
 
   return (
     <main className="my-bookings-page">

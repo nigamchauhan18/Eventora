@@ -4,22 +4,23 @@ import { QRCodeSVG } from "qrcode.react";
 import html2canvas from "html2canvas";
 import jsPDF from "jspdf";
 import "../../../assets/MyTickets.css";
+import API from "../../../api/axiosInstance";
 
 const MyTickets = () => {
   const [tickets, setTickets] = useState([]);
   const [downloadingId, setDownloadingId] = useState(null);
   
-  const loadTickets = () => {
+  const loadTickets = async () => {
     try {
-      const savedTickets = JSON.parse(localStorage.getItem('eventoraBookings') || '[]');
-      const confirmed = savedTickets.filter((ticket) =>
+      const response = await API.get("/eventoraBookings");
+      const confirmed = response.data.filter((ticket) =>
         ticket.bookingStatus?.toLowerCase() === 'confirmed');
       setTickets(confirmed);
     } catch (error) {
       console.error("Unable to load tickets:", error);
       setTickets([]);
     }
-  }
+  };
   useEffect(() => {
     loadTickets();
   }, []);

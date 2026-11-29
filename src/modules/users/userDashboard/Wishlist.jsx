@@ -1,15 +1,27 @@
-import { useState } from "react";
+import { useState, useEffect} from "react";
 import { Link } from "react-router-dom";
 import "../../../assets/Wishlist.css";
+import API from "../../../api/axiosInstance";
 
 const Wishlist = () => {
-  const [wishlist, setWishlist] = useState(JSON.parse(localStorage.getItem("wishlist")) || []);
+  const [wishlist, setWishlist] = useState([]);
   const [search, setSearch] = useState("");
 
-  const removeFromWishlist = (id) => {
-    const updatedWishlist = wishlist.filter((event) => event.id !== id);
-    setWishlist(updatedWishlist);
-    localStorage.setItem("wishlist", JSON.stringify(updatedWishlist));
+  const fetchWishlist = async () => {
+    try {
+      const response = await API.get("/wishlist");
+      setWishlist(response.data);
+    } catch (error) {
+      console.error("Wishlist API Error:", error);
+    }
+  };
+  useEffect(() => {
+    fetchWishlist();
+  }, []);
+
+  const removeFromWishlist = async (id) => {
+    await API.delete(`/wishlist/${id}`);
+    fetchWishlist();
   };
 
   const formatDate = (date) => {

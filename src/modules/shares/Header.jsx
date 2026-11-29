@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "../../assets/Navbar.css";
 import { toast } from "react-toastify";
+import API from "../../api/axiosInstance";
 
 function UserDashboardNavbar() {
   const [searchQuery, setSearchQuery] = useState("");
@@ -9,19 +10,44 @@ function UserDashboardNavbar() {
   const [showProfile, setShowProfile] = useState(false);
   const [showMobileMenu, setShowMobileMenu] = useState(false);
 
-  const [user, setUser] = useState(JSON.parse(localStorage.getItem('eventoraUser')));
+  const [user, setUser] = useState(null);
+
+  const fetchUserDetails = async () => {
+      try {
+        const loginResponse = await API.get("/eventoraLogin");
+        const loginData = loginResponse.data.find((item) =>
+          item.isLoggedIn === true
+        );
+
+        if (!loginData) {
+          welcome("/");
+          return;
+        }
+
+        const userResponse = await API.get("/eventoraUser");
+        const userDetails = userResponse.data.find((item) => 
+          item.id === loginData.id
+        );
+
+        if (userDetails) {
+          setUser(userDetails);
+        } else {
+          toast.error("User details not found.");
+        }
+      } catch (error) {
+        console.error("User Details API Error:", error);
+      }
+    };
+    useEffect(() => {
+      fetchUserDetails();
+    }, []);
 
   const welcome = useNavigate();
 
-  const userData = () => {
-    const userDetails = user;
-    setUser(userDetails);    
-  }
-  useEffect(() => {
-    userData();
-  }, [])
-
   const userAvatar = () => {
+    if (!user?.fullName) {
+      return "U";
+    }
     return user.fullName.split(' ').map(word => word[0]).join('').toUpperCase();
   }
   userAvatar();
@@ -32,14 +58,20 @@ function UserDashboardNavbar() {
       alert(`Searching for: ${searchQuery}`);
     }
   };
-  const handleLogout = () => {
-    setTimeout(() => {
-      localStorage.removeItem('eventoraLogin');
-      toast.error('Logout Successfully!');
-      welcome('/');
-      setShowProfile(false);
-      setShowMobileMenu(false);
-    }, 700);
+  const handleLogout = async () => {
+    const response = await API.get("/eventoraLogin");
+
+    const loginData = response.data.find((item) => item.isLoggedIn === true);
+
+    if (loginData) {
+      await API.delete(`/eventoraLogin/${loginData.id}`);
+    }
+    toast.error('Logout Successfully!');
+    setUser(null);
+    setShowProfile(false);
+    setShowMobileMenu(false);
+
+    welcome('/');
   };
   const closeMenus = () => {
     setShowNotifications(false);
@@ -158,7 +190,7 @@ function UserDashboardNavbar() {
               <span className="dashboard-profile-avatar">{userAvatar()}</span>
 
               <span className="dashboard-profile-info">
-                <span className="dashboard-profile-name">{user.fullName}</span>
+                <span className="dashboard-profile-name">{user?.fullName || "User"}</span>
                 <span className="dashboard-profile-role">User Account</span>
               </span>
 
@@ -175,8 +207,8 @@ function UserDashboardNavbar() {
                   <span className="dashboard-profile-avatar large">{userAvatar()}</span>
 
                   <div>
-                    <h6>{user.fullName}</h6>
-                    <p>{user.email}</p>
+                    <h6>{user?.fullName|| "User"}</h6>
+                    <p>{user?.email || ""}</p>
                   </div>
                 </div>
 
@@ -322,8 +354,8 @@ function UserDashboardNavbar() {
               <span className="dashboard-profile-avatar">{userAvatar()}</span>
 
               <span className="dashboard-mobile-profile-text">
-                <strong>{user.fullName}</strong>
-                <small>{user.email}</small>
+                <strong>{user?.fullName || "User"}</strong>
+                <small>{user?.email || ""}</small>
               </span>
             </span>
 

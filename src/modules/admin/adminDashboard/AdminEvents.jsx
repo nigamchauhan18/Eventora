@@ -10,12 +10,6 @@ const AdminManageEvents = () => {
   const [selectedEvent, setSelectedEvent] = useState(null);
   const [modalType, setModalType] = useState("");
 
-  // const fetchEvents = async () => {
-  //   await API.get("/events").then((response) => {
-  //     setEvents(response.data);
-  //   });
-  // };
-
   const fetchEvents = async () => {
     try {
       const response = await API.get("/events");
@@ -60,10 +54,6 @@ const AdminManageEvents = () => {
     const matchesCategory = categoryFilter === "All" || event.category === categoryFilter;
     return matchesSearch && matchesCategory;
   });
-
-  // const today = new Date().toISOString().split("T")[0];
-  // const upcomingEvents = events.filter((event) => event.date >= today).length;
-  // const bookingOpenEvents = events.filter((event) => event.bookingOpen === true ).length;
 
   const today = new Date().toISOString().split("T")[0];
   const upcomingEvents = events.filter((event) =>

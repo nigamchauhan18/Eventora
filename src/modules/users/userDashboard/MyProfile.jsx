@@ -1,15 +1,47 @@
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
+import API from "../../../api/axiosInstance";
 import "../../../assets/MyProfile.css";
 
 const MyProfile = () => {
   const navigate = useNavigate();
 
-  const user = JSON.parse(localStorage.getItem("eventoraUser") || "null");
-
-  const fullName = user.fullName || "Demo User";
-  const email = user.email || "demouser@gmail.com";
-  const phone = user.phone || "9768231846";
+  const [user, setUser] = useState(null);
   
+  const fetchUserDetails = async () => {
+    try {
+      const loginResponse = await API.get("/eventoraLogin");
+      const loginData = loginResponse.data.find((item) => item.isLoggedIn === true );
+
+      if (!loginData) {
+        navigate("/user-login");
+        return;
+      }
+
+      const userResponse = await API.get("/eventoraUser");
+      const userDetails = userResponse.data.find((item) =>
+        item.email?.trim().toLowerCase() === loginData.email?.trim().toLowerCase()
+      );
+
+      if (userDetails) {
+        setUser(userDetails);
+      } else {
+        toast.error("User details not found.");
+      }
+    } catch (error) {
+      console.error("User Profile API Error:", error);
+      toast.error("Unable to load profile details.");
+    }
+  };
+
+  useEffect(() => {
+    fetchUserDetails();
+  }, []);
+
+  const fullName = user?.fullName || "User";
+  const email = user?.email || "";
+  const phone = user?.phone || "Not provided";
   const firstLetter = fullName.charAt(0).toUpperCase();
 
   return (
