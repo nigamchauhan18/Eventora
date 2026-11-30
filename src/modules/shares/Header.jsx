@@ -58,6 +58,7 @@ function UserDashboardNavbar() {
       alert(`Searching for: ${searchQuery}`);
     }
   };
+
   const handleLogout = async () => {
     const response = await API.get("/eventoraLogin");
 
@@ -73,6 +74,7 @@ function UserDashboardNavbar() {
 
     welcome('/');
   };
+
   const closeMenus = () => {
     setShowNotifications(false);
     setShowProfile(false);
@@ -207,7 +209,7 @@ function UserDashboardNavbar() {
                   <span className="dashboard-profile-avatar large">{userAvatar()}</span>
 
                   <div>
-                    <h6>{user?.fullName|| "User"}</h6>
+                    <h6>{user?.fullName || "User"}</h6>
                     <p>{user?.email || ""}</p>
                   </div>
                 </div>

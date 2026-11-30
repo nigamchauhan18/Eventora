@@ -5,29 +5,30 @@ import "../../assets/AdminForgotPassword.css";
 import { useForm } from "react-hook-form";
 import { useNavigate } from 'react-router-dom';
 import { toast } from "react-toastify";
+import API from "../../api/axiosInstance";
 
 function AdminForgotPassword() {
   const [showPassword, setShowPassword] = useState(false);
 
   const userDash = useNavigate();
+
   const { register, handleSubmit, reset, formState: { errors } } = useForm();
 
-  const onSubmit = (data) => {
+  const onSubmit = async (data) => {
     try {
-      const storedUser = localStorage.getItem("eventoraAdmin");
-      if (!storedUser) {
-        toast.error("No registered account found.");
-        return;
-      }
-      const adminData = JSON.parse(storedUser);
-      const emailMatch = adminData.email === data.email;
-      if (!emailMatch) {
+      const response = await API.get(`/eventoraAdmin?email=${encodeURIComponent(data.email)}`);
+
+      const existingUser = response.data[0];
+
+      if (!existingUser) {
         toast.error("Email address is not registered.");
         return;
       }
-      adminData.password = data.password;
-      adminData.confirmPassword = data.password;
-      localStorage.setItem("eventoraAdmin", JSON.stringify(adminData));
+
+      await API.patch(`/eventoraAdmin/${existingUser.id}`, {
+        password: data.password,
+        confirmPassword: data.password,
+      });
       toast.success("Password changed successfully!");
       reset();
       setTimeout(() => {
@@ -38,7 +39,6 @@ function AdminForgotPassword() {
       toast.error("Something went wrong. Please try again.");
     }
   }
-
 
   return (
     <div className="eventora-admin-forgot-page">

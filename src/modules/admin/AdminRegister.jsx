@@ -5,6 +5,7 @@ import "../../assets/AdminRegister.css";
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 import { toast } from "react-toastify";
+import API from "../../api/axiosInstance";
 
 function AdminRegister() {
   const [showPassword, setShowPassword] = useState(false);
@@ -14,10 +15,10 @@ function AdminRegister() {
 
   const { register, watch, reset, handleSubmit, formState: { errors } } = useForm();
 
-  const onSubmit = (data) => {
+  const onSubmit = async (data) => {
     try {
       console.log(data);
-      localStorage.setItem("eventoraAdmin", JSON.stringify(data));
+      await API.post('/eventoraAdmin', data);
       toast.success("Admin account created successfully!");
       reset();
       setTimeout(() => {

@@ -1,0 +1,564 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap");
+
+.admin-settings-page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 28px;
+    background: #fcfbff;
+    color: #242139;
+    font-family: "DM Sans", sans-serif;
+}
+
+/* Header */
+
+.admin-settings-header {
+    margin-bottom: 27px;
+}
+
+.admin-settings-eyebrow {
+    color: #7952e8;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.admin-settings-header h2 {
+    font-family: "Manrope", sans-serif;
+    font-size: 27px;
+    font-weight: 800;
+    margin: 8px 0;
+}
+
+.admin-settings-header p {
+    color: #858198;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* Layout */
+
+.admin-settings-layout {
+    display: grid;
+    grid-template-columns: 265px minmax(0, 1fr);
+    gap: 23px;
+    align-items: start;
+}
+
+/* Sidebar */
+
+.admin-settings-sidebar {
+    background: #ffffff;
+    border: 1px solid #eeeaf8;
+    border-radius: 15px;
+    padding: 20px 14px;
+    box-shadow: 0 5px 20px rgba(42, 27, 84, 0.04);
+}
+
+.admin-settings-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 5px 7px 21px;
+    border-bottom: 1px solid #f0edf6;
+    margin-bottom: 17px;
+}
+
+.admin-settings-avatar {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #7952e8, #ec4899);
+    color: white;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.admin-settings-user h4 {
+    font-size: 13px;
+    font-weight: 800;
+    margin: 0 0 5px;
+}
+
+.admin-settings-user p {
+    font-size: 11px;
+    color: #858198;
+    margin: 0;
+}
+
+/* Menu */
+
+.admin-settings-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.admin-settings-menu-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 12px;
+    background: transparent;
+    border: none;
+    border-radius: 9px;
+    text-align: left;
+    color: #77738b;
+    font-size: 12px;
+    font-weight: 600;
+    transition: 0.2s;
+    cursor: pointer;
+}
+
+.admin-settings-menu-item>i:first-child {
+    font-size: 17px;
+}
+
+.admin-settings-menu-item span {
+    flex: 1;
+}
+
+.admin-settings-menu-item:hover {
+    background: #f8f6ff;
+    color: #7952e8;
+}
+
+.admin-settings-menu-item.active {
+    background: #f1edff;
+    color: #7952e8;
+    font-weight: 800;
+}
+
+.admin-settings-menu-item .menu-arrow {
+    font-size: 11px;
+    opacity: 0;
+}
+
+.admin-settings-menu-item.active .menu-arrow {
+    opacity: 1;
+}
+
+/* Help */
+
+.admin-settings-help {
+    margin-top: 28px;
+    padding: 17px;
+    background: linear-gradient(135deg, #f1edff, #fff0f7);
+    border-radius: 12px;
+}
+
+.admin-settings-help-icon {
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    color: #7952e8;
+    border-radius: 10px;
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.admin-settings-help h4 {
+    font-size: 13px;
+    font-weight: 800;
+    margin-bottom: 7px;
+}
+
+.admin-settings-help p {
+    color: #858198;
+    font-size: 11px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* Content */
+
+.admin-settings-content {
+    min-width: 0;
+}
+
+.admin-settings-card {
+    background: #ffffff;
+    border: 1px solid #eeeaf8;
+    border-radius: 15px;
+    padding: 26px;
+    box-shadow: 0 5px 20px rgba(42, 27, 84, 0.04);
+}
+
+.admin-settings-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 28px;
+    padding-bottom: 21px;
+    border-bottom: 1px solid #f0edf6;
+}
+
+.admin-settings-card-header h3 {
+    font-family: "Manrope", sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    margin: 0 0 7px;
+}
+
+.admin-settings-card-header p {
+    color: #858198;
+    font-size: 11px;
+    margin: 0;
+}
+
+.admin-settings-heading-icon {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: #f1edff;
+    color: #7952e8;
+    border-radius: 12px;
+    font-size: 19px;
+}
+
+/* Form */
+
+.admin-settings-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 20px;
+}
+
+.admin-settings-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 21px;
+}
+
+.admin-settings-field label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #4a4660;
+}
+
+.admin-settings-input {
+    position: relative;
+}
+
+.admin-settings-input>i:first-child {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #a29bb8;
+    font-size: 15px;
+    pointer-events: none;
+}
+
+.admin-settings-input input {
+    width: 100%;
+    height: 46px;
+    padding: 0 43px;
+    border: 1px solid #eae7f2;
+    outline: none;
+    border-radius: 9px;
+    background: white;
+    color: #38334f;
+    font-size: 12px;
+    font-family: "DM Sans", sans-serif;
+    transition: 0.2s;
+}
+
+.admin-settings-input input:focus {
+    border-color: #7952e8;
+    box-shadow: 0 0 0 3px rgba(121, 82, 232, 0.09);
+}
+
+.admin-settings-input input:disabled {
+    background: #faf9fd;
+    cursor: not-allowed;
+    color: #77738b;
+}
+
+.admin-settings-field small {
+    font-size: 10px;
+    color: #858198;
+}
+
+/* Password Toggle */
+
+.admin-password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 13px;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: #9992aa;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+/* Form Actions */
+
+.admin-settings-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    border-top: 1px solid #f0edf6;
+    padding-top: 22px;
+    margin-top: 10px;
+}
+
+.admin-settings-reset-btn,
+.admin-settings-save-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 19px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: 0.2s;
+    cursor: pointer;
+}
+
+.admin-settings-reset-btn {
+    background: white;
+    border: 1px solid #e7e3ef;
+    color: #77738b;
+}
+
+.admin-settings-reset-btn:hover {
+    background: #f8f7fb;
+}
+
+.admin-settings-save-btn {
+    background: #7952e8;
+    color: white;
+    border: 1px solid #7952e8;
+}
+
+.admin-settings-save-btn:hover {
+    background: #6338d1;
+    border-color: #6338d1;
+    transform: translateY(-1px);
+}
+
+/* Security Notice */
+
+.admin-security-notice {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    background: #f1edff;
+    border: 1px solid #e8e0ff;
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 24px;
+    color: #7952e8;
+}
+
+.admin-security-notice i {
+    font-size: 17px;
+}
+
+.admin-security-notice p {
+    color: #655b85;
+    font-size: 11px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Account Details */
+
+.admin-account-details {
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-account-detail-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 17px 0;
+    border-bottom: 1px solid #f0edf6;
+}
+
+.admin-account-detail-row:last-child {
+    border-bottom: none;
+}
+
+.admin-account-detail-row>div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.admin-account-detail-row i {
+    color: #7952e8;
+    font-size: 16px;
+}
+
+.admin-account-detail-row span {
+    font-size: 12px;
+    color: #858198;
+}
+
+.admin-account-detail-row strong {
+    font-size: 12px;
+    color: #38334f;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.admin-account-detail-row .admin-account-role {
+    color: #7952e8;
+}
+
+.admin-account-detail-row .admin-account-active {
+    color: #10b981;
+}
+
+/* Account Security Info */
+
+.admin-account-security-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    margin-top: 25px;
+    padding: 17px;
+    background: #eafaf3;
+    border: 1px solid #d5f4e6;
+    border-radius: 11px;
+}
+
+.admin-account-security-info>i {
+    color: #10b981;
+    font-size: 20px;
+}
+
+.admin-account-security-info h4 {
+    font-size: 12px;
+    font-weight: 800;
+    color: #087c53;
+    margin: 0 0 6px;
+}
+
+.admin-account-security-info p {
+    font-size: 11px;
+    color: #568c77;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Loading */
+
+.admin-settings-loading {
+    min-height: 350px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    color: #7952e8;
+}
+
+.admin-settings-loading i {
+    font-size: 38px;
+}
+
+.admin-settings-loading p {
+    color: #858198;
+    font-size: 13px;
+}
+
+/* Responsive */
+
+@media (max-width: 992px) {
+    .admin-settings-layout {
+        grid-template-columns: 220px minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .admin-settings-page {
+        padding: 20px;
+    }
+
+    .admin-settings-card {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .admin-settings-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-settings-menu {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .admin-settings-help {
+        display: none;
+    }
+}
+
+@media (max-width: 576px) {
+    .admin-settings-page {
+        padding: 15px;
+    }
+
+    .admin-settings-header h2 {
+        font-size: 23px;
+    }
+
+    .admin-settings-card {
+        padding: 17px;
+    }
+
+    .admin-settings-form-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .admin-settings-form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .admin-settings-reset-btn,
+    .admin-settings-save-btn {
+        width: 100%;
+    }
+
+    .admin-settings-menu-item {
+        padding: 11px 9px;
+        gap: 8px;
+    }
+
+    .admin-settings-menu-item>i:first-child {
+        font-size: 15px;
+    }
+
+    .admin-settings-menu-item span {
+        font-size: 11px;
+    }
+
+    .admin-account-detail-row {
+        align-items: flex-start;
+    }
+
+    .admin-account-detail-row strong {
+        max-width: 55%;
+    }
+}

@@ -1,6 +1,8 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useState, useEffect} from "react";
+import { Link, useNavigate } from "react-router-dom";
 import "../../assets/AdminNavbar.css";
+import { toast } from "react-toastify";
+import API from "../../api/axiosInstance";
 
 function AdminNavbar() {
   const [searchQuery, setSearchQuery] = useState("");
@@ -8,24 +10,65 @@ function AdminNavbar() {
   const [showProfile, setShowProfile] = useState(false);
   const [showMobileMenu, setShowMobileMenu] = useState(false);
 
+  const [admin, setAdmin] = useState(null);
+  const welcome = useNavigate();
+
+  const fetchAdminDetails = async () => {
+    try {
+      const loginResponse = await API.get('/eventoraAdminLogin');
+      const loginData = loginResponse.data.find((item) => item.isLoggedIn === true);
+
+      if (!loginData) {
+        welcome('/');
+        return;
+      }
+
+      const adminResponse = await API.get('/eventoraAdmin');
+      const adminDetails = adminResponse.data.find((item) => item.id === loginData.id);
+
+      if (adminDetails) {
+        setAdmin(adminDetails);
+      } else {
+        toast.error('Admin details not found.');
+      }
+    } catch (error) {
+      console.error("Admin Details API Error:", error);
+    }
+  };
+  useEffect(() => {
+    fetchAdminDetails();
+  }, []);
+
+  const userAvatar = () => {
+    if (!admin?.fullName) {
+      return "U";
+    }
+    return admin.fullName.split(' ').map(word => word[0]).join('').toUpperCase();
+  }
+  userAvatar();
+
   const handleSearch = (event) => {
     event.preventDefault();
-
     if (searchQuery.trim()) {
-      // Connect this to your admin search functionality.
       alert(`Searching for: ${searchQuery}`);
     }
   };
 
-  const handleLogout = () => {
-    const confirmLogout = window.confirm("Are you sure you want to log out?");
+  const handleLogout = async () => {
+    const response = await API.get('eventoraAdminLogin');
 
-    if (confirmLogout) {
-      setShowProfile(false);
-      setShowMobileMenu(false);
-      setShowNotifications(false);
-      window.location.href = "/admin-login";
+    const loginData = response.data.find((item) => item.isLoggedIn === true);
+
+    if (loginData) {
+      await API.delete(`/eventoraAdminLogin/${loginData.id}`);
     }
+    toast.error('Logout Successfully!');
+    setShowProfile(false);
+    setShowMobileMenu(false);
+    setShowNotifications(false);
+    setAdmin(null);
+
+    welcome('/');
   };
 
   const closeMenus = () => {
@@ -156,10 +199,10 @@ function AdminNavbar() {
               aria-label="Admin profile menu"
               aria-expanded={showProfile}
             >
-              <span className="admin-navbar-profile-avatar">A</span>
+              <span className="admin-navbar-profile-avatar">{userAvatar()}</span>
 
               <span className="admin-navbar-profile-info">
-                <span className="admin-navbar-profile-name">Admin Name</span>
+                <span className="admin-navbar-profile-name">{admin?.fullName || "Admin"}</span>
 
                 <span className="admin-navbar-profile-role">Administrator</span>
               </span>
@@ -175,12 +218,12 @@ function AdminNavbar() {
               <div className="admin-navbar-dropdown admin-profile-dropdown">
                 <div className="admin-navbar-profile-dropdown-header">
                   <span className="admin-navbar-profile-avatar admin-avatar-large">
-                    A
+                    {userAvatar()}
                   </span>
 
                   <div>
-                    <h6>Admin Name</h6>
-                    <p>admin@eventora.com</p>
+                    <h6>{admin?.fullName || "Admin"}</h6>
+                    <p>{admin?.email || ''}</p>
                   </div>
                 </div>
 
@@ -336,11 +379,11 @@ function AdminNavbar() {
             aria-expanded={showProfile}
           >
             <span className="admin-navbar-mobile-item-left">
-              <span className="admin-navbar-profile-avatar">A</span>
+              <span className="admin-navbar-profile-avatar">{userAvatar()}</span>
 
               <span className="admin-navbar-mobile-profile-text">
-                <strong>Admin Name</strong>
-                <small>admin@eventora.com</small>
+                <strong>{admin?.fullName || 'Admin'}</strong>
+                <small>{admin?.email || ''}</small>
               </span>
             </span>
 

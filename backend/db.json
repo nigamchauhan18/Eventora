@@ -8,18 +8,37 @@
       "confirmPassword": "nigam999",
       "terms": true,
       "id": 1
-    },
+    }
+  ],
+  "eventoraLogin": [
+    {
+      "id": 1,
+      "fullName": "Nigam Chauhan",
+      "email": "nigamchauhan@gmail.com",
+      "phone": "9033225700",
+      "isLoggedIn": true
+    }
+  ],
+  "eventoraAdmin": [
     {
       "fullName": "Nikhil Chauhan",
       "email": "nikhilchauhan@gmail.com",
-      "phone": "8055225790",
-      "password": "nikhil111",
-      "confirmPassword": "nikhil111",
+      "phone": "9033225799",
+      "password": "nikhil999",
+      "confirmPassword": "nikhil999",
       "terms": true,
-      "id": 2
+      "id": 1
     }
   ],
-  "eventoraLogin": [],
+  "eventoraAdminLogin": [
+    {
+      "id": 1,
+      "fullName": "Nikhil Chauhan",
+      "email": "nikhilchauhan@gmail.com",
+      "phone": "9033225799",
+      "isLoggedIn": true
+    }
+  ],
   "events": [
     {
       "id": 1,
@@ -1207,71 +1226,16 @@
       "date": "2026-11-29"
     },
     {
-      "id": 1795945508198,
+      "id": 1796062293703,
       "name": "Nigam Chauhan",
       "rating": 5,
-      "category": "Event Booking",
-      "experience": "Happy",
-      "message": "Good Experience",
-      "date": "2026-11-29"
+      "category": "Overall Experience",
+      "experience": "Excited",
+      "message": "Nice Bro, Aapke Website ka Design Best Hai :)",
+      "date": "2026-11-30"
     }
   ],
   "wishlist": [
-    {
-      "id": 2,
-      "title": "Future of Technology Summitt",
-      "category": "Technology",
-      "date": "2026-11-20",
-      "time": "10:00 AM",
-      "endTime": "5:00 PM",
-      "location": "Bengaluru, Karnataka",
-      "venue": "Bangalore International Exhibition Centre",
-      "address": "Tumkur Road, Bengaluru, Karnataka, India",
-      "price": 999,
-      "currency": "INR",
-      "image": "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&q=80",
-      "shortDescription": "Explore emerging technologies and innovations shaping the digital future.",
-      "description": "Discover artificial intelligence, cloud computing, robotics, software innovation, and digital transformation through expert talks, demonstrations, and collaborative discussions.",
-      "organizer": {
-        "name": "Eventora Tech Events",
-        "email": "technology@example.com",
-        "phone": "+91 90000 10002"
-      },
-      "duration": "7 hours",
-      "capacity": 2000,
-      "availableTickets": 650,
-      "highlights": [
-        "Technology keynote sessions",
-        "AI demonstrations",
-        "Industry networking",
-        "Innovation showcases"
-      ],
-      "facilities": [
-        "Wi-Fi",
-        "Parking",
-        "Lunch area",
-        "Restrooms"
-      ],
-      "ageLimit": "16+",
-      "ticketTypes": [
-        {
-          "name": "Standard Pass",
-          "price": 999
-        },
-        {
-          "name": "Professional Pass",
-          "price": 1999
-        }
-      ],
-      "bookingOpen": true,
-      "cancellationPolicy": "Refunds are subject to the event cancellation policy.",
-      "tags": [
-        "Technology",
-        "AI",
-        "Innovation",
-        "Networking"
-      ]
-    },
     {
       "id": 3,
       "title": "Creative Arts Exhibition",
@@ -1479,6 +1443,25 @@
       "bookingDate": "2026-11-29T18:41:13.933Z",
       "bookingStatus": "Pending",
       "id": 5
+    },
+    {
+      "bookingId": 1796062481966,
+      "eventId": 13,
+      "eventName": "Contemporary Dance Showcase",
+      "eventDate": "2026-12-17",
+      "eventTime": "6:30 PM",
+      "eventLocation": "New Delhi, Delhi",
+      "venue": "Kamani Auditorium",
+      "fullName": "Manu Chauhan",
+      "email": "manuchauhan@gmail.com",
+      "phone": "9871390238",
+      "ticketType": "Standard Seat",
+      "tickets": 7,
+      "pricePerTicket": 599,
+      "totalPrice": 4193,
+      "bookingDate": "2026-11-30T18:14:41.966Z",
+      "bookingStatus": "Pending",
+      "id": 6
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

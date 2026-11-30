@@ -5,6 +5,7 @@ import "../../assets/AdminLogin.css";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
+import API from "../../api/axiosInstance";
 
 function AdminLogin() {
   const [showPassword, setShowPassword] = useState(false);
@@ -12,27 +13,34 @@ function AdminLogin() {
   const userDash = useNavigate();
   const { register, reset, handleSubmit, formState: { errors } } = useForm();
 
-  const onSubmit = (data) => {
+  const onSubmit = async (data) => {
     try {
-      const storedUser = localStorage.getItem("eventoraAdmin");
-      if (!storedUser) {
-        toast.error("No admin account found. Please create account first.");
+      const response = await API.get('/eventoraAdmin');
+      let admins = response.data;
+
+      if (!Array.isArray(admins) || admins.length === 0) {
+        toast.error("No admin account found. Please create an account first.");
         return;
       }
-      const adminData = JSON.parse(storedUser);
-      const emailMatch = adminData.email === data.email;
-      const passwordMatch = adminData.password === data.password;
 
-      if (!emailMatch || !passwordMatch) {
+      const existingAdmin = admins.find((admin) =>
+        admin.email === data.email && admin.password === data.password
+      );
+
+      if (!existingAdmin) {
         toast.error("Invalid email or password.");
-        return; 
+        return;
       }
 
-      const adminLogin = {
-        email: data.email,
+      const loginAdmin = {
+        id: existingAdmin.id,
+        fullName: existingAdmin.fullName,
+        email: existingAdmin.email,
+        phone: existingAdmin.phone,
         isLoggedIn: true
       };
-      localStorage.setItem("eventoraAdminLogin", JSON.stringify(adminLogin));
+      await API.post('/eventoraAdminLogin', loginAdmin);
+
       toast.success("Login successful! Welcome to Eventora.");
       reset();
       setTimeout(() => {

@@ -1,10 +1,13 @@
 import { useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import "../../assets/AdminSidebar.css";
+import { toast } from "react-toastify";
+import API from "../../api/axiosInstance";
 
 function AdminSidebar() {
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+
   const navigate = useNavigate();
 
   const menuItems = [
@@ -69,15 +72,17 @@ function AdminSidebar() {
     setMobileOpen(false);
   };
 
-  const handleLogout = () => {
-    const confirmLogout = window.confirm(
-      "Are you sure you want to log out?"
-    );
+  const handleLogout = async () => {
+    const response = await API.get('/eventoraAdminLogin');
 
-    if (confirmLogout) {
-      closeMobileSidebar();
-      navigate("/admin-login");
+    const loginData = response.data.find((item) => item.isLoggedIn === true);
+
+    if (loginData) {
+      await API.delete(`/eventoraAdminLogin/${loginData.id}`)
     }
+    toast.error('Logout Successfully!');
+    navigate('/');
+    closeMobileSidebar();
   };
 
   return (

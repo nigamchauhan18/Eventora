@@ -80,6 +80,7 @@ const MainPage = () => {
       year: "numeric",
     });
   };
+  const formatPrice = (price) => Number(price || 0).toLocaleString("en-IN");
 
   const upcomingEventsData = events.filter((event) => {
       if (!event.date) return false;
@@ -368,13 +369,6 @@ const MainPage = () => {
                   <span className="dashboard-event-category">
                     {event.category}
                   </span>
-                  <button
-                    type="button"
-                    className="dashboard-event-heart"
-                    aria-label={`Save ${event.title}`}
-                  >
-                    <i className="bi bi-heart"></i>
-                  </button>
                 </div>
                 <div className="dashboard-event-details">
                   <h3>{event.title}</h3>
@@ -390,8 +384,7 @@ const MainPage = () => {
                     <div>
                       <span>Starting from</span>
                       <strong>
-                        {event.currency || "₹"}
-                        {Number(event.price || 0).toLocaleString("en-IN")}
+                        ₹{formatPrice(event.price)}
                       </strong>
                     </div>
                     <Link
