@@ -5,6 +5,8 @@ import { toast } from "react-toastify";
 import "../../../assets/Event.css";
 import "../../../assets/BookingModal.css";
 
+import EventLocationMap from "../../common/EventLocationMap";
+
 const Event = () => {
   const { id } = useParams();
   const [eventDetails, setEventDetails] = useState({});
@@ -67,8 +69,8 @@ const Event = () => {
       paymentMethod: "UPI",
       transactionId: transactionId,
     };
-    
-    await API.post('/eventoraBookings', booking);
+
+    await API.post("/eventoraBookings", booking);
 
     toast.success("Booking details has been send successfully");
 
@@ -262,7 +264,7 @@ const Event = () => {
               </section>
             )}
 
-            <section className="event-info-card">
+            {/* <section className="event-info-card">
               <div className="event-section-heading">
                 <span>LOCATION</span>
                 <h2>Where It Happens</h2>
@@ -285,6 +287,56 @@ const Event = () => {
                   )}
                 </div>
               </div>
+            </section> */}
+
+            <section className="event-info-card">
+              <div className="event-section-heading">
+                <span>LOCATION</span>
+                <h2>Where It Happens</h2>
+              </div>
+
+              <div className="event-location-card">
+                <div className="event-location-icon">
+                  <i className="bi bi-geo-alt-fill"></i>
+                </div>
+
+                <div>
+                  <h3>{eventDetails.venue || "Venue to be announced"}</h3>
+
+                  <p>
+                    {eventDetails.address ||
+                      eventDetails.location ||
+                      "Location to be announced"}
+                  </p>
+
+                  {eventDetails.location && (
+                    <span>{eventDetails.location}</span>
+                  )}
+                </div>
+              </div>
+
+              {/* Event Location Map */}
+              {eventDetails.latitude != null &&
+                eventDetails.longitude != null && (
+                  <div className="event-details-map">
+                    <div className="event-map-heading">
+                      <h3>
+                        <i className="bi bi-map"></i> Event Location on Map
+                      </h3>
+
+                      <span>
+                        <i className="bi bi-geo-alt-fill"></i>
+                        {eventDetails.location}
+                      </span>
+                    </div>
+
+                    <EventLocationMap
+                      latitude={Number(eventDetails.latitude)}
+                      longitude={Number(eventDetails.longitude)}
+                      location={eventDetails.location}
+                    />
+                  </div>
+                )}
             </section>
 
             {organizer.name && (

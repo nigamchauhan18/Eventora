@@ -170,12 +170,9 @@
       ],
       "bookingOpen": false,
       "cancellationPolicy": "Refunds are subject to the event cancellation policy.",
-      "tags": [
-        "Live Music",
-        "Festival",
-        "DJ",
-        "Entertainment"
-      ]
+      "tags": ["Live Music", "Festival", "DJ", "Entertainment"],
+      "latitude": 19.0619813,
+      "longitude": 72.8598633
     },
     {
       "id": 2,
@@ -206,12 +203,7 @@
         "Industry networking",
         "Innovation showcases"
       ],
-      "facilities": [
-        "Wi-Fi",
-        "Parking",
-        "Lunch area",
-        "Restrooms"
-      ],
+      "facilities": ["Wi-Fi", "Parking", "Lunch area", "Restrooms"],
       "ageLimit": "16+",
       "ticketTypes": [
         {
@@ -225,12 +217,9 @@
       ],
       "bookingOpen": false,
       "cancellationPolicy": "Refunds are subject to the event cancellation policy.",
-      "tags": [
-        "Technology",
-        "AI",
-        "Innovation",
-        "Networking"
-      ]
+      "tags": ["Technology", "AI", "Innovation", "Networking"],
+      "latitude": 13.0559028,
+      "longitude": 77.4753972
     },
     {
       "id": 3,
@@ -280,12 +269,9 @@
       ],
       "bookingOpen": false,
       "cancellationPolicy": "Refunds are subject to the event cancellation policy.",
-      "tags": [
-        "Art",
-        "Painting",
-        "Culture",
-        "Exhibition"
-      ]
+      "tags": ["Art", "Painting", "Culture", "Exhibition"],
+      "latitude": 28.60964,
+      "longitude": 77.23424
     },
     {
       "id": 4,
@@ -316,12 +302,7 @@
         "Networking sessions",
         "Business strategy workshops"
       ],
-      "facilities": [
-        "Wi-Fi",
-        "Parking",
-        "Refreshments",
-        "Conference seating"
-      ],
+      "facilities": ["Wi-Fi", "Parking", "Refreshments", "Conference seating"],
       "ageLimit": "18+",
       "ticketTypes": [
         {
@@ -335,12 +316,9 @@
       ],
       "bookingOpen": false,
       "cancellationPolicy": "Refunds are subject to the event cancellation policy.",
-      "tags": [
-        "Business",
-        "Leadership",
-        "Networking",
-        "Entrepreneurship"
-      ]
+      "tags": ["Business", "Leadership", "Networking", "Entrepreneurship"],
+      "latitude": 18.532399,
+      "longitude": 73.829691
     },
     {
       "id": 5,
@@ -390,12 +368,9 @@
       ],
       "bookingOpen": false,
       "cancellationPolicy": "Refunds are subject to the event cancellation policy.",
-      "tags": [
-        "Wedding",
-        "Decoration",
-        "Celebration",
-        "Wedding Planning"
-      ]
+      "tags": ["Wedding", "Decoration", "Celebration", "Wedding Planning"],
+      "latitude": 27.0307,
+      "longitude": 75.8898
     },
     {
       "id": 6,
@@ -426,12 +401,7 @@
         "Mentor networking",
         "Idea-sharing sessions"
       ],
-      "facilities": [
-        "Wi-Fi",
-        "Networking area",
-        "Refreshments",
-        "Seating"
-      ],
+      "facilities": ["Wi-Fi", "Networking area", "Refreshments", "Seating"],
       "ageLimit": "18+",
       "ticketTypes": [
         {
@@ -445,12 +415,9 @@
       ],
       "bookingOpen": false,
       "cancellationPolicy": "Refunds are subject to the event cancellation policy.",
-      "tags": [
-        "Startup",
-        "Business",
-        "Founders",
-        "Networking"
-      ]
+      "tags": ["Startup", "Business", "Founders", "Networking"],
+      "latitude": 17.4344,
+      "longitude": 78.3762
     },
     {
       "id": 7,
@@ -505,7 +472,9 @@
         "Culture",
         "Live Performance",
         "Traditional Music"
-      ]
+      ],
+      "latitude": 22.5396,
+      "longitude": 88.3515
     },
     {
       "id": 8,
@@ -560,7 +529,9 @@
         "Machine Learning",
         "Workshop",
         "Technology"
-      ]
+      ],
+      "latitude": 12.9915,
+      "longitude": 80.2337
     },
     {
       "id": 9,
@@ -610,12 +581,9 @@
       ],
       "bookingOpen": true,
       "cancellationPolicy": "Refunds are subject to the event cancellation policy.",
-      "tags": [
-        "Photography",
-        "Masterclass",
-        "Creative Arts",
-        "Camera"
-      ]
+      "tags": ["Photography", "Masterclass", "Creative Arts", "Camera"],
+      "latitude": 15.4909,
+      "longitude": 73.8278
     },
     {
       "id": 10,
@@ -646,12 +614,7 @@
         "Marketing analytics",
         "Brand-building workshops"
       ],
-      "facilities": [
-        "Wi-Fi",
-        "Parking",
-        "Refreshments",
-        "Conference seating"
-      ],
+      "facilities": ["Wi-Fi", "Parking", "Refreshments", "Conference seating"],
       "ageLimit": "16+",
       "ticketTypes": [
         {
@@ -665,12 +628,9 @@
       ],
       "bookingOpen": true,
       "cancellationPolicy": "Refunds are subject to the event cancellation policy.",
-      "tags": [
-        "Digital Marketing",
-        "SEO",
-        "Social Media",
-        "Business"
-      ]
+      "tags": ["Digital Marketing", "SEO", "Social Media", "Business"],
+      "latitude": 23.0358,
+      "longitude": 72.546
     },
     {
       "id": 11,
@@ -701,12 +661,7 @@
         "Rock performances",
         "Festival atmosphere"
       ],
-      "facilities": [
-        "Food stalls",
-        "Parking",
-        "First aid",
-        "Restrooms"
-      ],
+      "facilities": ["Food stalls", "Parking", "First aid", "Restrooms"],
       "ageLimit": "16+",
       "ticketTypes": [
         {
@@ -720,12 +675,9 @@
       ],
       "bookingOpen": true,
       "cancellationPolicy": "Refunds are subject to the event cancellation policy.",
-      "tags": [
-        "Indie Rock",
-        "Concert",
-        "Live Music",
-        "Bands"
-      ]
+      "tags": ["Indie Rock", "Concert", "Live Music", "Bands"],
+      "latitude": 19.086,
+      "longitude": 72.888
     },
     {
       "id": 12,
@@ -775,12 +727,9 @@
       ],
       "bookingOpen": true,
       "cancellationPolicy": "Refunds are subject to the event cancellation policy.",
-      "tags": [
-        "Cloud Computing",
-        "DevOps",
-        "Infrastructure",
-        "Technology"
-      ]
+      "tags": ["Cloud Computing", "DevOps", "Infrastructure", "Technology"],
+      "latitude": 13.0499,
+      "longitude": 77.621
     },
     {
       "id": 13,
@@ -830,12 +779,9 @@
       ],
       "bookingOpen": true,
       "cancellationPolicy": "Refunds are subject to the event cancellation policy.",
-      "tags": [
-        "Dance",
-        "Performing Arts",
-        "Culture",
-        "Live Show"
-      ]
+      "tags": ["Dance", "Performing Arts", "Culture", "Live Show"],
+      "latitude": 28.6265,
+      "longitude": 77.2465
     },
     {
       "id": 14,
@@ -866,12 +812,7 @@
         "Growth strategies",
         "Networking opportunities"
       ],
-      "facilities": [
-        "Wi-Fi",
-        "Parking",
-        "Refreshments",
-        "Conference seating"
-      ],
+      "facilities": ["Wi-Fi", "Parking", "Refreshments", "Conference seating"],
       "ageLimit": "18+",
       "ticketTypes": [
         {
@@ -885,12 +826,9 @@
       ],
       "bookingOpen": true,
       "cancellationPolicy": "Refunds are subject to the event cancellation policy.",
-      "tags": [
-        "Entrepreneurship",
-        "Startup",
-        "Funding",
-        "Business Growth"
-      ]
+      "tags": ["Entrepreneurship", "Startup", "Funding", "Business Growth"],
+      "latitude": 22.7507,
+      "longitude": 75.894
     },
     {
       "id": 15,
@@ -921,12 +859,7 @@
         "Dessert counters",
         "Cooking demonstrations"
       ],
-      "facilities": [
-        "Seating areas",
-        "Drinking water",
-        "Parking",
-        "Restrooms"
-      ],
+      "facilities": ["Seating areas", "Drinking water", "Parking", "Restrooms"],
       "ageLimit": "All ages",
       "ticketTypes": [
         {
@@ -940,12 +873,9 @@
       ],
       "bookingOpen": true,
       "cancellationPolicy": "Refunds are subject to the event cancellation policy.",
-      "tags": [
-        "Food Festival",
-        "Street Food",
-        "Cuisine",
-        "Desserts"
-      ]
+      "tags": ["Food Festival", "Street Food", "Cuisine", "Desserts"],
+      "latitude": 18.5204,
+      "longitude": 73.931
     },
     {
       "id": 16,
@@ -995,12 +925,9 @@
       ],
       "bookingOpen": true,
       "cancellationPolicy": "Refunds are subject to the event cancellation policy.",
-      "tags": [
-        "New Year",
-        "DJ",
-        "Nightlife",
-        "Music Festival"
-      ]
+      "tags": ["New Year", "DJ", "Nightlife", "Music Festival"],
+      "latitude": 15.5167,
+      "longitude": 73.7625
     },
     {
       "id": 17,
@@ -1031,12 +958,7 @@
         "Project presentations",
         "Developer networking"
       ],
-      "facilities": [
-        "Wi-Fi",
-        "Power outlets",
-        "Work tables",
-        "Refreshments"
-      ],
+      "facilities": ["Wi-Fi", "Power outlets", "Work tables", "Refreshments"],
       "ageLimit": "16+",
       "ticketTypes": [
         {
@@ -1050,12 +972,9 @@
       ],
       "bookingOpen": true,
       "cancellationPolicy": "Refunds are subject to the event cancellation policy.",
-      "tags": [
-        "Hackathon",
-        "Web Development",
-        "React",
-        "Programming"
-      ]
+      "tags": ["Hackathon", "Web Development", "React", "Programming"],
+      "latitude": 28.57,
+      "longitude": 77.326
     },
     {
       "id": 18,
@@ -1105,12 +1024,9 @@
       ],
       "bookingOpen": true,
       "cancellationPolicy": "Refunds are subject to the event cancellation policy.",
-      "tags": [
-        "Handicrafts",
-        "Artisans",
-        "Culture",
-        "Shopping"
-      ]
+      "tags": ["Handicrafts", "Artisans", "Culture", "Shopping"],
+      "latitude": 26.8545,
+      "longitude": 75.805
     },
     {
       "id": 19,
@@ -1141,12 +1057,7 @@
         "Financial planning sessions",
         "Industry networking"
       ],
-      "facilities": [
-        "Wi-Fi",
-        "Parking",
-        "Refreshments",
-        "Conference seating"
-      ],
+      "facilities": ["Wi-Fi", "Parking", "Refreshments", "Conference seating"],
       "ageLimit": "18+",
       "ticketTypes": [
         {
@@ -1160,12 +1071,9 @@
       ],
       "bookingOpen": true,
       "cancellationPolicy": "Refunds are subject to the event cancellation policy.",
-      "tags": [
-        "Finance",
-        "Investment Education",
-        "Fintech",
-        "Planning"
-      ]
+      "tags": ["Finance", "Investment Education", "Fintech", "Planning"],
+      "latitude": 19.155,
+      "longitude": 72.852
     },
     {
       "id": 20,
@@ -1215,12 +1123,9 @@
       ],
       "bookingOpen": true,
       "cancellationPolicy": "Refunds are subject to the event cancellation policy.",
-      "tags": [
-        "Fitness",
-        "Wellness",
-        "Exercise",
-        "Healthy Living"
-      ]
+      "tags": ["Fitness", "Wellness", "Exercise", "Healthy Living"],
+      "latitude": 30.73840862,
+      "longitude": 76.77670279
     },
     {
       "title": "Grand Winter Music Festival",
@@ -1284,7 +1189,85 @@
         "Entertainment",
         "Winter Festival"
       ],
-      "id": 21
+      "id": 21,
+      "latitude": 19.0619813,
+      "longitude": 72.8598633
+    },
+    {
+      "title": "Music Concert",
+      "category": "Music",
+      "date": "2026-12-18",
+      "time": "10:00 AM",
+      "endTime": "11:00 PM",
+      "location": "Delhi",
+      "venue": "Kamani Auditorium",
+      "address": "Delhi",
+      "price": 2000,
+      "currency": "INR",
+      "image": "",
+      "shortDescription": "dddddddddddddddddddddd",
+      "description": "eeeeeeeeeeeeeeee",
+      "organizer": {
+        "name": "Eventora Music Productions",
+        "email": "music@example.com",
+        "phone": ""
+      },
+      "duration": "5 hours",
+      "capacity": 1000,
+      "availableTickets": 300,
+      "highlights": [],
+      "facilities": [],
+      "ageLimit": "18+",
+      "ticketTypes": [
+        {
+          "name": "General Entry",
+          "price": 4000
+        }
+      ],
+      "bookingOpen": true,
+      "cancellationPolicy": "",
+      "tags": [],
+      "id": 22,
+      "latitude": 28.6209098,
+      "longitude": 77.231668
+    },
+    {
+      "title": "Muss",
+      "category": "Health & Fitness",
+      "date": "2026-12-07",
+      "time": "7:00 AM",
+      "endTime": "11:00 PM",
+      "location": "Bengaluru, Karnataka",
+      "venue": "Bangalore International Exhibition Centre",
+      "address": "",
+      "price": 333,
+      "currency": "INR",
+      "image": "",
+      "shortDescription": "qqqqqqqqqqqqqqqqqqqqqqq",
+      "description": "qqqqqqqqqqqqqqqqqqqqqq",
+      "organizer": {
+        "name": "Eventora Tech Events",
+        "email": "music@example.com",
+        "phone": ""
+      },
+      "duration": "",
+      "capacity": 1000,
+      "availableTickets": 400,
+      "highlights": [],
+      "facilities": [],
+      "ageLimit": "",
+      "ticketTypes": [
+        {
+          "name": "General Entry",
+          "price": 400
+        }
+      ],
+      "bookingOpen": true,
+      "cancellationPolicy": "",
+      "tags": [],
+      "latitude": 12.9767936,
+      "longitude": 77.590082,
+      "id": 23
     }
   ],
   "feedbacks": [
@@ -1374,12 +1357,7 @@
       ],
       "bookingOpen": true,
       "cancellationPolicy": "Refunds are subject to the event cancellation policy.",
-      "tags": [
-        "Art",
-        "Painting",
-        "Culture",
-        "Exhibition"
-      ]
+      "tags": ["Art", "Painting", "Culture", "Exhibition"]
     },
     {
       "id": 1,
@@ -1430,12 +1408,7 @@
       ],
       "bookingOpen": true,
       "cancellationPolicy": "Refunds are subject to the event cancellation policy.",
-      "tags": [
-        "Live Music",
-        "Festival",
-        "DJ",
-        "Entertainment"
-      ]
+      "tags": ["Live Music", "Festival", "DJ", "Entertainment"]
     },
     {
       "id": 2,
@@ -1466,12 +1439,7 @@
         "Industry networking",
         "Innovation showcases"
       ],
-      "facilities": [
-        "Wi-Fi",
-        "Parking",
-        "Lunch area",
-        "Restrooms"
-      ],
+      "facilities": ["Wi-Fi", "Parking", "Lunch area", "Restrooms"],
       "ageLimit": "16+",
       "ticketTypes": [
         {
@@ -1485,12 +1453,7 @@
       ],
       "bookingOpen": true,
       "cancellationPolicy": "Refunds are subject to the event cancellation policy.",
-      "tags": [
-        "Technology",
-        "AI",
-        "Innovation",
-        "Networking"
-      ]
+      "tags": ["Technology", "AI", "Innovation", "Networking"]
     }
   ],
   "eventoraBookings": [

@@ -3,6 +3,8 @@ import API from "../../../api/axiosInstance";
 import { toast } from "react-toastify";
 import "../../../assets/ManageEvents.css";
 
+import EventLocationMap from "../../common/EventLocationMap";
+
 const AdminManageEvents = () => {
   const [events, setEvents] = useState([]);
   const [search, setSearch] = useState("");
@@ -159,6 +161,8 @@ const AdminManageEvents = () => {
 
     bookingOpen: true,
     cancellationPolicy: "",
+    latitude: "",
+    longitude: "",
   });
 
   const formatDate = (date) => {
@@ -221,6 +225,8 @@ const AdminManageEvents = () => {
 
       bookingOpen: event.bookingOpen ?? true,
       cancellationPolicy: event.cancellationPolicy || "",
+      latitude: "",
+      longitude: "",
     });
     setModalType("edit");
   };
@@ -1086,6 +1092,38 @@ const AdminManageEvents = () => {
                     placeholder="Enter total capacity"
                   />
                 </div>
+
+                {/* Event Location Map */}
+                {selectedEvent.latitude != null &&
+                  selectedEvent.longitude != null && (
+                    <div className="admin-view-extra admin-view-map-section">
+                      <h5>
+                        <i className="bi bi-map"></i>
+                        Event Location on Map
+                      </h5>
+
+                      <div className="admin-view-map-info">
+                        <div>
+                          <i className="bi bi-geo-alt-fill"></i>
+                          <span>
+                            {selectedEvent.location || "Event Location"}
+                          </span>
+                        </div>
+
+                        {selectedEvent.venue && <p>{selectedEvent.venue}</p>}
+
+                        {selectedEvent.address && (
+                          <p>{selectedEvent.address}</p>
+                        )}
+                      </div>
+
+                      <EventLocationMap
+                        latitude={Number(selectedEvent.latitude)}
+                        longitude={Number(selectedEvent.longitude)}
+                        location={selectedEvent.location}
+                      />
+                    </div>
+                  )}
 
                 <div className="admin-edit-field">
                   <label>Available Tickets</label>

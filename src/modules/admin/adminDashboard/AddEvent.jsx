@@ -4,6 +4,9 @@ import API from "../../../api/axiosInstance";
 import { toast } from "react-toastify";
 import "../../../assets/AddEvent.css";
 
+import EventLocationMap from "../../common/EventLocationMap";
+import geocodeLocation from "../../../utils/geocodeLocation";
+
 const initialFormData = {
   title: "",
   category: "",
@@ -31,11 +34,16 @@ const initialFormData = {
   bookingOpen: true,
   cancellationPolicy: "",
   tagsText: "",
+  latitude: "",
+  longitude: "",
 };
 
 const AddEvent = () => {
   const navigate = useNavigate();
   const [formData, setFormData] = useState(initialFormData);
+
+  const [coordinates, setCoordinates] = useState(null);
+  const [mapLoading, setMapLoading] = useState(false);
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -69,8 +77,13 @@ const AddEvent = () => {
       );
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+
+    if (formData.latitude === "" || formData.longitude === "") {
+      toast.error("Please search and select the event location on the map.");
+      return;
+    }
 
     if (Number(formData.availableTickets) > Number(formData.capacity)) {
       toast.error("Available tickets cannot exceed total capacity.");
@@ -123,12 +136,15 @@ const AddEvent = () => {
         .split(",")
         .map((tag) => tag.trim())
         .filter(Boolean),
+      latitude: Number(formData.latitude),
+      longitude: Number(formData.longitude),
     };
 
     try {
       API.post("/events", eventData);
       toast.success("Event added successfully!");
       setFormData(initialFormData);
+      setCoordinates(null);
 
       setTimeout(() => {
         navigate("/admin-dashboard/events");
@@ -136,6 +152,48 @@ const AddEvent = () => {
     } catch (error) {
       console.error("Error adding event:", error);
       toast.error("Unable to add event. Please check JSON Server.");
+    }
+  };
+
+  const handleLocationChange = (e) => {
+    const value = e.target.value;
+
+    setFormData((prev) => ({
+      ...prev,
+      location: value,
+      latitude: "",
+      longitude: "",
+    }));
+
+    setCoordinates(null);
+  };
+
+  const handleLocationSearch = async () => {
+    if (!formData.location.trim()) {
+      toast.error("Please enter an event location.");
+      return;
+    }
+    try {
+      setMapLoading(true);
+      const result = await geocodeLocation(formData.location);
+      setCoordinates(result);
+      setFormData((prev) => ({
+        ...prev,
+        latitude: result.latitude,
+        longitude: result.longitude,
+      }));
+      toast.success("Location found successfully!");
+    } catch (error) {
+      console.error("Location Search Error:", error);
+      setCoordinates(null);
+      setFormData((prev) => ({
+        ...prev,
+        latitude: "",
+        longitude: "",
+      }));
+      toast.error("Unable to find this location.");
+    } finally {
+      setMapLoading(false);
     }
   };
 
@@ -296,14 +354,46 @@ const AddEvent = () => {
               <label>
                 City / Location <span>*</span>
               </label>
-              <input
-                type="text"
-                name="location"
-                placeholder="Example: Amroha"
-                value={formData.location}
-                onChange={handleChange}
-                required
-              />
+
+              <div className="location-input-group">
+                <input
+                  type="text"
+                  name="location"
+                  placeholder="Example: Amroha, Noida, Delhi"
+                  value={formData.location}
+                  onChange={handleLocationChange}
+                  required
+                />
+
+                <button
+                  type="button"
+                  className="location-map-btn"
+                  onClick={handleLocationSearch}
+                  disabled={mapLoading}
+                >
+                  <i className="bi bi-geo-alt-fill"></i>
+                  {mapLoading ? "Searching..." : "Show Map"}
+                </button>
+              </div>
+
+              {coordinates && (
+                <div className="location-map-preview">
+                  <h6>
+                    <i className="bi bi-geo-alt-fill"></i>
+                    Selected Event Location
+                  </h6>
+
+                  <EventLocationMap
+                    latitude={coordinates.latitude}
+                    longitude={coordinates.longitude}
+                    location={formData.location}
+                  />
+                  <small>
+                    Latitude: {coordinates.latitude} | Longitude:{" "}
+                    {coordinates.longitude}
+                  </small>
+                </div>
+              )}
             </div>
 
             <div className="add-event-field">
@@ -450,18 +540,6 @@ const AddEvent = () => {
                 onChange={handleChange}
               />
             </div>
-
-            {/* {formData.image && (
-              <div className="add-event-image-preview full-width">
-                <img
-                  src={formData.image}
-                  alt="Event preview"
-                  onError={(e) => {
-                    e.currentTarget.style.display = "none";
-                  }}
-                />
-              </div>
-            )} */}
 
             <div className="add-event-field full-width">
               <label>
@@ -680,10 +758,7 @@ const AddEvent = () => {
             Cancel
           </button>
 
-          <button
-            type="submit"
-            className="add-event-submit-btn"
-          >
+          <button type="submit" className="add-event-submit-btn">
             <i className="bi bi-plus-circle"></i> Add Event
           </button>
         </div>
