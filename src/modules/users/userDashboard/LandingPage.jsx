@@ -3,6 +3,7 @@ import Header from '../../shares/Header'
 import Footer from '../../shares/Footer'
 import Sidebar from '../../shares/Sidebar'
 import { Outlet } from 'react-router-dom'
+import EventoraChatbot from "./EventoraChatbot";
 
 function Landingpage() {
   return (
@@ -15,6 +16,7 @@ function Landingpage() {
                 </div>
                 <main className="col p-0">
                   <Outlet></Outlet>
+                  <EventoraChatbot />
                 </main>
             </div>
         </div>

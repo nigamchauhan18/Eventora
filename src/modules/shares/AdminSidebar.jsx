@@ -25,19 +25,9 @@ function AdminSidebar() {
           path: "/admin-dashboard/events",
         },
         {
-          name: "Categories",
-          icon: "bi-tags",
-          path: "/admin-dashboard/categories",
-        },
-        {
           name: "Manage Users",
           icon: "bi-people",
           path: "/admin-dashboard/users",
-        },
-        {
-          name: "Registrations",
-          icon: "bi-clipboard-check",
-          path: "/admin-dashboard/registrations",
         },
         {
           name: "Bookings",

@@ -43,6 +43,8 @@ const Event = () => {
       return;
     }
 
+    const transactionId = `TXN-${crypto.randomUUID().slice(0, 8).toUpperCase()}`;
+
     const booking = {
       bookingId: Date.now(),
       eventId: eventDetails.id,
@@ -60,11 +62,15 @@ const Event = () => {
       totalPrice,
       bookingDate: new Date().toISOString(),
       bookingStatus: "Pending",
+
+      paymentStatus: "Pending",
+      paymentMethod: "UPI",
+      transactionId: transactionId,
     };
     
     await API.post('/eventoraBookings', booking);
 
-    toast.success("Your booking has been confirmed!");
+    toast.success("Booking details has been send successfully");
 
     setBookingData({
       fullName: "",

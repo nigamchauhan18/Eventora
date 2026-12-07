@@ -9,11 +9,9 @@ const AdminUsers = () => {
   const [selectedUser, setSelectedUser] = useState(null);
   const [showViewModal, setShowViewModal] = useState(false);
 
-  // Fetch Users
   const fetchUsers = async () => {
     try {
       const response = await API.get("/eventoraUser");
-
       setUsers(Array.isArray(response.data) ? response.data : []);
     } catch (error) {
       console.error("Error fetching users:", error);
@@ -21,15 +19,12 @@ const AdminUsers = () => {
       setUsers([]);
     }
   };
-
   useEffect(() => {
     fetchUsers();
   }, []);
 
-  // Search Users
   const filteredUsers = users.filter((user) => {
     const searchValue = search.toLowerCase().trim();
-
     return (
       user.fullName?.toLowerCase().includes(searchValue) ||
       user.email?.toLowerCase().includes(searchValue) ||
@@ -38,39 +33,32 @@ const AdminUsers = () => {
     );
   });
 
-  // Statistics
   const totalUsers = users.length;
-
   const registeredUsers = users.filter((user) => user.terms === true).length;
 
-  const uniqueEmails = new Set(
-    users.map((user) => user.email?.toLowerCase()).filter(Boolean),
+  const uniqueEmails = new Set(users.map((user) =>
+    user.email?.toLowerCase()).filter(Boolean),
   ).size;
 
-  // View User
   const handleViewUser = (user) => {
     setSelectedUser(user);
     setShowViewModal(true);
   };
 
-  // Delete User
   const handleDeleteUser = async (id) => {
     const confirmDelete = window.confirm(
       "Are you sure you want to delete this user?",
     );
-
     if (!confirmDelete) return;
 
     try {
       await API.delete(`/eventoraUser/${id}`);
-
+      await API.delete(`/eventoraLogin/${id}`);
       setUsers((prevUsers) => prevUsers.filter((user) => user.id !== id));
-
       if (selectedUser?.id === id) {
         setSelectedUser(null);
         setShowViewModal(false);
       }
-
       toast.success("User deleted successfully!");
     } catch (error) {
       console.error("Error deleting user:", error);
@@ -78,7 +66,6 @@ const AdminUsers = () => {
     }
   };
 
-  // Get Initials
   const getInitials = (name) => {
     return (
       name
@@ -95,54 +82,44 @@ const AdminUsers = () => {
   return (
     <div className="admin-users-page">
       <main className="admin-users-main">
-        {/* Page Header */}
         <div className="admin-users-header">
           <div>
             <span className="admin-users-eyebrow">USER MANAGEMENT</span>
-
             <h2>Manage Users</h2>
-
             <p>
               Manage and monitor all registered Eventora users from one place.
             </p>
           </div>
-
           <div className="admin-users-header-icon">
             <i className="bi bi-people-fill"></i>
           </div>
         </div>
 
-        {/* Statistics */}
         <div className="admin-users-stats">
           <div className="admin-users-stat-card">
             <div className="admin-users-stat-icon purple">
               <i className="bi bi-people-fill"></i>
             </div>
-
             <div>
               <span>Total Users</span>
               <h3>{totalUsers}</h3>
               <small>All registered accounts</small>
             </div>
           </div>
-
           <div className="admin-users-stat-card">
             <div className="admin-users-stat-icon green">
               <i className="bi bi-person-check-fill"></i>
             </div>
-
             <div>
               <span>Accepted Terms</span>
               <h3>{registeredUsers}</h3>
               <small>Users who accepted terms</small>
             </div>
           </div>
-
           <div className="admin-users-stat-card">
             <div className="admin-users-stat-icon orange">
               <i className="bi bi-envelope-check-fill"></i>
             </div>
-
             <div>
               <span>Unique Emails</span>
               <h3>{uniqueEmails}</h3>
@@ -151,17 +128,14 @@ const AdminUsers = () => {
           </div>
         </div>
 
-        {/* Users Section */}
         <div className="admin-users-container">
           <div className="admin-users-toolbar">
             <div>
               <h4>All Users</h4>
               <p>View, search and manage your registered users.</p>
             </div>
-
             <div className="admin-users-search">
               <i className="bi bi-search"></i>
-
               <input
                 type="text"
                 placeholder="Search name, email, phone..."
@@ -181,7 +155,6 @@ const AdminUsers = () => {
             </div>
           </div>
 
-          {/* Table */}
           <div className="admin-users-table-wrapper">
             <table className="admin-users-table">
               <thead>
@@ -199,7 +172,6 @@ const AdminUsers = () => {
                 {filteredUsers.length > 0 ? (
                   filteredUsers.map((user) => (
                     <tr key={user.id}>
-                      {/* User */}
                       <td>
                         <div className="admin-users-profile">
                           <div className="admin-users-avatar">
@@ -212,37 +184,27 @@ const AdminUsers = () => {
                           </div>
                         </div>
                       </td>
-
-                      {/* Email */}
                       <td>
                         <div className="admin-users-email">
                           <i className="bi bi-envelope"></i>
                           {user.email || "N/A"}
                         </div>
                       </td>
-
-                      {/* Phone */}
                       <td>
                         <div className="admin-users-phone">
                           <i className="bi bi-telephone"></i>
                           {user.phone || "N/A"}
                         </div>
                       </td>
-
-                      {/* ID */}
                       <td>
                         <span className="admin-users-id">#{user.id}</span>
                       </td>
-
-                      {/* Status */}
                       <td>
                         <span className="admin-users-status">
                           <span></span>
                           Registered
                         </span>
                       </td>
-
-                      {/* Actions */}
                       <td>
                         <div className="admin-users-actions">
                           <button
@@ -287,13 +249,11 @@ const AdminUsers = () => {
             </table>
           </div>
 
-          {/* Table Footer */}
           <div className="admin-users-table-footer">
             <span>
               Showing <strong>{filteredUsers.length}</strong> of{" "}
               <strong>{totalUsers}</strong> users
             </span>
-
             <span>
               <i className="bi bi-shield-check"></i>
               User information is protected
@@ -301,7 +261,6 @@ const AdminUsers = () => {
           </div>
         </div>
 
-        {/* View User Modal */}
         {showViewModal && selectedUser && (
           <div
             className="admin-users-modal-overlay"

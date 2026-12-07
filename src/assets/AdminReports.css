@@ -1,0 +1,783 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap");
+
+/* MAIN PAGE */
+
+.admin-reports-page,
+.admin-reports-page * {
+    box-sizing: border-box;
+}
+
+.admin-reports-page {
+    /* width: 100%; */
+    flex: 1 1 0%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 100vh;
+    background: #fcfbff;
+    color: #242139;
+    font-family: "DM Sans", sans-serif;
+    overflow-x: hidden;
+    
+}
+
+.admin-reports-main {
+    width: 100%;
+    min-width: 0;
+    padding: 26px 28px;
+    max-width: 100%;
+}
+
+/* HEADER */
+
+.admin-reports-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.admin-reports-eyebrow {
+    display: inline-block;
+    color: #7952e8;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+}
+
+.admin-reports-header h2 {
+    font-family: "Manrope", sans-serif;
+    font-size: 27px;
+    font-weight: 800;
+    color: #242139;
+    margin-bottom: 7px;
+}
+
+.admin-reports-header p {
+    color: #858198;
+    font-size: 13px;
+    margin: 0;
+}
+
+.admin-reports-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.admin-reports-refresh-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 15px;
+    border: 1px solid #eae6f3;
+    border-radius: 9px;
+    background: #fff;
+    color: #7952e8;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.admin-reports-refresh-btn:hover {
+    background: #7952e8;
+    color: #fff;
+    border-color: #7952e8;
+}
+
+.admin-reports-refresh-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.admin-reports-header-icon {
+    width: 55px;
+    height: 55px;
+    min-width: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    background: #eee8ff;
+    color: #7952e8;
+    font-size: 24px;
+}
+
+/* STATISTICS */
+
+.admin-reports-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.admin-report-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    padding: 18px 15px;
+    background: #fff;
+    border: 1px solid #f0edf7;
+    border-radius: 15px;
+    box-shadow: 0 4px 18px rgba(55, 35, 100, 0.035);
+    transition: 0.3s ease;
+}
+
+.admin-report-stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(55, 35, 100, 0.08);
+}
+
+.admin-report-stat-icon {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    font-size: 19px;
+}
+
+.admin-report-stat-icon.purple {
+    color: #7952e8;
+    background: #eee8ff;
+}
+
+.admin-report-stat-icon.green {
+    color: #10b981;
+    background: #e4f9f1;
+}
+
+.admin-report-stat-icon.orange {
+    color: #f59e0b;
+    background: #fff5df;
+}
+
+.admin-report-stat-icon.red {
+    color: #e76575;
+    background: #fff0f1;
+}
+
+.admin-report-stat-card span {
+    display: block;
+    color: #858198;
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.admin-report-stat-card h3 {
+    color: #242139;
+    font-family: "Manrope", sans-serif;
+    font-size: 23px;
+    font-weight: 800;
+    margin: 0 0 3px;
+}
+
+.admin-report-stat-card small {
+    display: block;
+    color: #a09caf;
+    font-size: 10px;
+}
+
+/* REVENUE */
+
+.admin-reports-revenue {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    overflow: hidden;
+    padding: 20px 23px;
+    margin-bottom: 23px;
+    border-radius: 15px;
+    background: linear-gradient(110deg, #7952e8, #9876f1);
+    color: #fff;
+}
+
+.admin-reports-revenue-icon {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.18);
+    font-size: 22px;
+}
+
+.admin-reports-revenue span {
+    display: block;
+    font-size: 12px;
+    opacity: 0.9;
+    margin-bottom: 4px;
+}
+
+.admin-reports-revenue h3 {
+    font-family: "Manrope", sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+    margin: 0 0 4px;
+}
+
+.admin-reports-revenue p {
+    font-size: 10px;
+    opacity: 0.85;
+    margin: 0;
+}
+
+.admin-reports-revenue-decoration {
+    position: absolute;
+    right: 35px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 65px;
+    opacity: 0.13;
+}
+
+/* CHARTS LAYOUT */
+
+.admin-reports-charts {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr);
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.admin-reports-chart-card {
+    min-width: 0;
+    padding: 21px;
+    background: #fff;
+    border: 1px solid #f0edf7;
+    border-radius: 16px;
+    box-shadow: 0 4px 18px rgba(55, 35, 100, 0.035);
+}
+
+.admin-reports-chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.admin-reports-chart-header h4 {
+    color: #302b48;
+    font-family: "Manrope", sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.admin-reports-chart-header p {
+    color: #9692a6;
+    font-size: 10px;
+    margin: 0;
+}
+
+.admin-reports-chart-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 10px;
+    border-radius: 20px;
+    background: #f1edff;
+    color: #7952e8;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* MONTHLY REVENUE CHART */
+
+.admin-reports-chart {
+    width: 100%;
+    height: 270px;
+    min-width: 0;
+}
+
+/* PIE CHART */
+
+.admin-reports-pie-wrapper {
+    width: 100%;
+    height: 210px;
+}
+
+.admin-reports-status-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    padding-top: 12px;
+    border-top: 1px solid #f1eef7;
+}
+
+.admin-reports-status-summary>div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #777287;
+    font-size: 11px;
+}
+
+.admin-reports-status-summary strong {
+    margin-left: auto;
+    color: #302b48;
+    font-weight: 800;
+}
+
+.purple-dot,
+.orange-dot,
+.red-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.purple-dot {
+    background: #7952e8;
+}
+
+.orange-dot {
+    background: #f59e0b;
+}
+
+.red-dot {
+    background: #e76575;
+}
+
+/* TOP EVENTS */
+
+.admin-reports-events-chart {
+    margin-bottom: 20px;
+}
+
+.admin-reports-top-events {
+    width: 100%;
+    min-width: 0;
+}
+
+.admin-reports-chart-empty {
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #aaa6b8;
+}
+
+.admin-reports-chart-empty i {
+    font-size: 35px;
+    margin-bottom: 10px;
+    color: #7952e8;
+}
+
+.admin-reports-chart-empty p {
+    font-size: 12px;
+}
+
+/* RECENT BOOKINGS TABLE */
+
+.admin-reports-table-container {
+    width: 100%;
+    min-width: 0;
+    background: #fff;
+    border: 1px solid #f0edf7;
+    border-radius: 16px;
+    box-shadow: 0 4px 18px rgba(55, 35, 100, 0.035);
+    overflow: hidden;
+}
+
+.admin-reports-table-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 20px 22px;
+    border-bottom: 1px solid #f1eef7;
+}
+
+.admin-reports-table-header h4 {
+    color: #302b48;
+    font-family: "Manrope", sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.admin-reports-table-header p {
+    color: #9692a6;
+    font-size: 10px;
+    margin: 0;
+}
+
+.admin-reports-record-count {
+    padding: 7px 11px;
+    border-radius: 20px;
+    background: #eee8ff;
+    color: #7952e8;
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.admin-reports-table-wrapper {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #d8cafa #faf9fd;
+}
+
+.admin-reports-table {
+    width: 100%;
+    min-width: 900px;
+    border-collapse: collapse;
+}
+
+.admin-reports-table thead {
+    background: #faf9fd;
+}
+
+.admin-reports-table th {
+    padding: 15px;
+    color: #9692a6;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    white-space: nowrap;
+    border-bottom: 1px solid #f1eef7;
+}
+
+.admin-reports-table td {
+    padding: 14px 15px;
+    color: #5f5b70;
+    font-size: 11px;
+    vertical-align: middle;
+    border-bottom: 1px solid #f5f3f9;
+}
+
+.admin-reports-table tbody tr:hover {
+    background: #fcfbff;
+}
+
+.admin-reports-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.admin-report-booking-id {
+    color: #7952e8;
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.admin-report-customer {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 165px;
+}
+
+.admin-report-avatar {
+    width: 35px;
+    height: 35px;
+    min-width: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #7952e8, #a78bfa);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.admin-report-customer h6 {
+    color: #302b48;
+    font-size: 11px;
+    font-weight: 800;
+    margin: 0 0 4px;
+}
+
+.admin-report-customer span {
+    display: block;
+    color: #a09caf;
+    font-size: 9px;
+    overflow-wrap: anywhere;
+}
+
+.admin-report-event-name {
+    display: block;
+    min-width: 140px;
+    color: #302b48;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.admin-report-ticket-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 27px;
+    height: 27px;
+    padding: 0 7px;
+    border-radius: 8px;
+    background: #f1edff;
+    color: #7952e8;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.admin-report-amount {
+    color: #302b48;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.admin-report-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.admin-report-status>span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+}
+
+.admin-report-status.confirmed {
+    background: #e9faf3;
+    color: #0d9b69;
+}
+
+.admin-report-status.confirmed>span {
+    background: #10b981;
+}
+
+.admin-report-status.pending {
+    background: #fff5df;
+    color: #d58b0c;
+}
+
+.admin-report-status.pending>span {
+    background: #f59e0b;
+}
+
+.admin-report-status.cancelled {
+    background: #fff0f1;
+    color: #df596c;
+}
+
+.admin-report-status.cancelled>span {
+    background: #e76575;
+}
+
+/* EMPTY TABLE */
+
+.admin-reports-table-empty {
+    padding: 40px 20px;
+    text-align: center;
+    color: #9692a6;
+}
+
+.admin-reports-table-empty i {
+    display: block;
+    color: #7952e8;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.admin-reports-table-empty p {
+    margin: 0;
+    font-size: 12px;
+}
+
+/* TABLE FOOTER */
+
+.admin-reports-table-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 16px 22px;
+    background: #fcfbff;
+    border-top: 1px solid #f1eef7;
+    color: #9692a6;
+    font-size: 10px;
+}
+
+.admin-reports-table-footer strong {
+    color: #7952e8;
+}
+
+.admin-reports-table-footer i {
+    color: #10b981;
+    margin-right: 5px;
+}
+
+/* LOADING */
+
+.admin-reports-loading {
+    min-height: 350px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #7952e8;
+}
+
+.admin-reports-loading p {
+    margin-top: 13px;
+    color: #9692a6;
+    font-size: 12px;
+}
+
+/* TABLET */
+
+@media (max-width: 1100px) {
+    .admin-reports-main {
+        padding: 22px;
+    }
+
+    .admin-reports-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .admin-reports-charts {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .admin-reports-status-chart {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: center;
+    }
+
+    .admin-reports-status-chart .admin-reports-chart-header {
+        grid-column: 1 / -1;
+    }
+
+    .admin-reports-status-summary {
+        border-top: none;
+        padding: 0 15px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+    .admin-reports-main {
+        padding: 18px;
+    }
+
+    .admin-reports-header h2 {
+        font-size: 23px;
+    }
+
+    .admin-reports-header p {
+        font-size: 12px;
+    }
+
+    .admin-reports-refresh-btn {
+        padding: 9px;
+    }
+
+    .admin-reports-refresh-btn {
+        font-size: 0;
+    }
+
+    .admin-reports-refresh-btn i {
+        font-size: 14px;
+    }
+
+    .admin-reports-status-chart {
+        display: block;
+    }
+
+    .admin-reports-status-summary {
+        padding: 12px 0 0;
+        border-top: 1px solid #f1eef7;
+    }
+
+    .admin-reports-table-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 480px) {
+    .admin-reports-main {
+        padding: 10px;
+    }
+
+    .admin-reports-stats {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .admin-report-stat-card {
+        padding: 16px;
+    }
+
+    .admin-reports-header h2 {
+        font-size: 20px;
+    }
+
+    .admin-reports-header p {
+        font-size: 11px;
+    }
+
+    .admin-reports-header-icon {
+        width: 43px;
+        height: 43px;
+        min-width: 43px;
+        font-size: 19px;
+    }
+
+    .admin-reports-revenue {
+        padding: 17px;
+    }
+
+    .admin-reports-revenue h3 {
+        font-size: 21px;
+    }
+
+    .admin-reports-chart-card {
+        padding: 16px;
+    }
+
+    .admin-reports-chart-header h4 {
+        font-size: 13px;
+    }
+
+    .admin-reports-chart-header p {
+        font-size: 9px;
+    }
+
+    .admin-reports-chart-badge {
+        font-size: 9px;
+        padding: 6px 8px;
+    }
+
+    .admin-reports-table-header {
+        padding: 17px;
+    }
+
+    .admin-reports-table-footer {
+        padding: 15px 17px;
+    }
+}

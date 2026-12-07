@@ -56,6 +56,7 @@ const MyBookings = () => {
 
       await API.patch(`/eventoraBookings/${selectedBooking.id}`, {
         bookingStatus: "Cancelled",
+        paymentStatus: "Refunded",
       });
       setBookings((prevBookings) => prevBookings.map((booking) =>
         booking.bookingId === bookingId ? { ...booking, bookingStatus: "Cancelled" } : booking)

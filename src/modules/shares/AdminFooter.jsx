@@ -85,12 +85,6 @@ function AdminFooter() {
               </li>
 
               <li>
-                <Link to="/admin-dashboard/categories">
-                  Categories
-                </Link>
-              </li>
-
-              <li>
                 <Link to="/admin-dashboard/users">
                   Manage Users
                 </Link>
@@ -111,11 +105,6 @@ function AdminFooter() {
             </h5>
 
             <ul className="admin-footer-links">
-              <li>
-                <Link to="/admin-dashboard/registrations">
-                  Registrations
-                </Link>
-              </li>
 
               <li>
                 <Link to="/admin-dashboard/bookings">
@@ -132,12 +121,6 @@ function AdminFooter() {
               <li>
                 <Link to="/admin-dashboard/notifications">
                   Notifications
-                </Link>
-              </li>
-
-              <li>
-                <Link to="/admin-login">
-                  Admin Login
                 </Link>
               </li>
             </ul>

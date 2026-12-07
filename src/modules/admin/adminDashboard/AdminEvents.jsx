@@ -10,14 +10,65 @@ const AdminManageEvents = () => {
   const [selectedEvent, setSelectedEvent] = useState(null);
   const [modalType, setModalType] = useState("");
 
+  const getTodayDate = () => {
+    const today = new Date();
+
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, "0");
+    const day = String(today.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+  };
+
   const fetchEvents = async () => {
     try {
       const response = await API.get("/events");
+
       if (Array.isArray(response.data)) {
-        const validEvents = response.data.filter((event) =>
-          event && typeof event === "object" && !Array.isArray(event) && event.id !== undefined
+        const validEvents = response.data.filter(
+          (event) =>
+            event &&
+            typeof event === "object" &&
+            !Array.isArray(event) &&
+            event.id !== undefined,
         );
-        setEvents(validEvents);
+
+        const today = getTodayDate();
+
+        const expiredEvents = validEvents.filter(
+          (event) =>
+            event.date && event.date < today && event.bookingOpen === true,
+        );
+
+        const updateResults = await Promise.allSettled(
+          expiredEvents.map((event) =>
+            API.patch(`/events/${event.id}`, {
+              bookingOpen: false,
+            }),
+          ),
+        );
+
+        const updatedEvents = validEvents.map((event) => {
+          const updatedIndex = expiredEvents.findIndex(
+            (expiredEvent) => expiredEvent.id === event.id,
+          );
+
+          if (updatedIndex !== -1) {
+            const result = updateResults[updatedIndex];
+
+            if (result.status === "fulfilled") {
+              return result.value.data;
+            }
+          }
+
+          return event;
+        });
+
+        setEvents(updatedEvents);
+
+        if (updateResults.some((result) => result.status === "rejected")) {
+          console.error("Some expired events could not be updated.");
+        }
       } else {
         setEvents([]);
         console.error("Invalid events response:", response.data);
@@ -34,10 +85,11 @@ const AdminManageEvents = () => {
 
   const categories = [
     "All",
-    ...new Set(events
-      .filter((event) => event && typeof event === "object")
-      .map((event) => event.category)
-      .filter(Boolean)
+    ...new Set(
+      events
+        .filter((event) => event && typeof event === "object")
+        .map((event) => event.category)
+        .filter(Boolean),
     ),
   ];
 
@@ -51,16 +103,25 @@ const AdminManageEvents = () => {
       event.title?.toLowerCase().includes(searchValue) ||
       event.location?.toLowerCase().includes(searchValue) ||
       event.category?.toLowerCase().includes(searchValue);
-    const matchesCategory = categoryFilter === "All" || event.category === categoryFilter;
+    const matchesCategory =
+      categoryFilter === "All" || event.category === categoryFilter;
     return matchesSearch && matchesCategory;
   });
 
-  const today = new Date().toISOString().split("T")[0];
-  const upcomingEvents = events.filter((event) =>
-    event && typeof event === "object" && event.date && event.date >= today
+  const today = new Date().toLocaleDateString("en-CA");
+  const isEventExpired = (event) => {
+    return event.date && event.date < today;
+  };
+  const upcomingEvents = events.filter(
+    (event) =>
+      event && typeof event === "object" && event.date && event.date >= today,
   ).length;
-  const bookingOpenEvents = events.filter((event) =>
-    event && typeof event === "object" && event.bookingOpen === true
+  const bookingOpenEvents = events.filter(
+    (event) =>
+      event &&
+      typeof event === "object" &&
+      event.bookingOpen === true &&
+      !isEventExpired(event),
   ).length;
 
   const totalCategories = categories.length - 1;
@@ -73,7 +134,7 @@ const AdminManageEvents = () => {
     endTime: "",
     duration: "",
     ageLimit: "",
-    
+
     location: "",
     venue: "",
     address: "",
@@ -132,28 +193,28 @@ const AdminManageEvents = () => {
       endTime: event.endTime || "",
       duration: event.duration || "",
       ageLimit: event.ageLimit || "",
-  
+
       location: event.location || "",
       venue: event.venue || "",
       address: event.address || "",
-  
+
       price: event.price ?? "",
       currency: event.currency || "INR",
       capacity: event.capacity ?? "",
       availableTickets: event.availableTickets ?? "",
-  
+
       ticketTypesText: (event.ticketTypes || [])
         .map((ticket) => `${ticket.name} | ${ticket.price}`)
         .join("\n"),
-  
+
       image: event.image || "",
       shortDescription: event.shortDescription || "",
       description: event.description || "",
-  
+
       highlights: (event.highlights || []).join("\n"),
       facilitiesText: (event.facilities || []).join("\n"),
       tagsText: (event.tags || []).join(", "),
-  
+
       organizerName: event.organizer?.name || "",
       organizerEmail: event.organizer?.email || "",
       organizerPhone: event.organizer?.phone || "",
@@ -163,7 +224,7 @@ const AdminManageEvents = () => {
     });
     setModalType("edit");
   };
-  
+
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
     setFormData((prev) => ({
@@ -174,20 +235,23 @@ const AdminManageEvents = () => {
 
   const handleUpdate = (e) => {
     e.preventDefault();
-  
+
     try {
-      const ticketTypes = formData.ticketTypesText.split("\n").map((line) => {
+      const ticketTypes = formData.ticketTypesText
+        .split("\n")
+        .map((line) => {
           const [name, price] = line.split("|");
-  
+
           return {
             name: name?.trim(),
             price: Number(price?.trim()),
           };
-        }).filter((ticket) => ticket.name && Number.isFinite(ticket.price));
-  
+        })
+        .filter((ticket) => ticket.name && Number.isFinite(ticket.price));
+
       const updatedEvent = {
         ...selectedEvent,
-  
+
         title: formData.title,
         category: formData.category,
         date: formData.date,
@@ -195,54 +259,58 @@ const AdminManageEvents = () => {
         endTime: formData.endTime,
         duration: formData.duration,
         ageLimit: formData.ageLimit,
-  
+
         location: formData.location,
         venue: formData.venue,
         address: formData.address,
-  
+
         price: Number(formData.price),
         currency: formData.currency,
         capacity: Number(formData.capacity),
         availableTickets: Number(formData.availableTickets),
-  
+
         image: formData.image,
         shortDescription: formData.shortDescription,
         description: formData.description,
-  
+
         highlights: formData.highlights
           .split("\n")
           .map((item) => item.trim())
           .filter(Boolean),
-  
+
         facilities: formData.facilitiesText
           .split("\n")
           .map((item) => item.trim())
           .filter(Boolean),
-  
+
         tags: formData.tagsText
           .split(",")
           .map((item) => item.trim())
           .filter(Boolean),
-  
+
         ticketTypes,
-  
+
         organizer: {
           name: formData.organizerName,
           email: formData.organizerEmail,
           phone: formData.organizerPhone,
         },
-  
+
         bookingOpen: formData.bookingOpen,
         cancellationPolicy: formData.cancellationPolicy,
       };
-  
-      const response = API.patch(`${"/events"}/${selectedEvent.id}`, updatedEvent);
-  
-      setEvents((prev) => prev.map((event) =>
-          event.id === selectedEvent.id ? response.data : event
-        )
+
+      const response = API.patch(
+        `${"/events"}/${selectedEvent.id}`,
+        updatedEvent,
       );
-  
+
+      setEvents((prev) =>
+        prev.map((event) =>
+          event.id === selectedEvent.id ? response.data : event,
+        ),
+      );
+
       toast.success("Event updated successfully!");
       closeModal();
     } catch (error) {
@@ -252,14 +320,16 @@ const AdminManageEvents = () => {
   };
 
   const deleteEvent = async (event) => {
-    const confirmDelete = window.confirm(`Are you sure you want to delete "${event.title}"?`);
+    const confirmDelete = window.confirm(
+      `Are you sure you want to delete "${event.title}"?`,
+    );
     if (!confirmDelete) return;
-   
+
     await API.delete(`/events/${event.id}`).then(() => {
       toast.success("Event deleted successfully!");
       fetchEvents();
     });
-  }
+  };
 
   const closeModal = () => {
     setModalType("");
@@ -279,7 +349,9 @@ const AdminManageEvents = () => {
         </div>
         <button
           className="admin-add-event-btn"
-          onClick={() => (window.location.href = "/admin-dashboard/events/add-event")}
+          onClick={() =>
+            (window.location.href = "/admin-dashboard/events/add-event")
+          }
         >
           <i className="bi bi-plus-lg"></i>
           Add New Event
@@ -451,11 +523,17 @@ const AdminManageEvents = () => {
                     <td>
                       <span
                         className={`admin-event-status ${
-                          event.bookingOpen ? "open" : "closed"
+                          event.bookingOpen && !isEventExpired(event)
+                            ? "open"
+                            : "closed"
                         }`}
                       >
                         <span></span>
-                        {event.bookingOpen ? "Booking Open" : "Closed"}
+                        {isEventExpired(event)
+                          ? "Event Expired"
+                          : event.bookingOpen
+                            ? "Booking Open"
+                            : "Booking Closed"}
                       </span>
                     </td>
 
@@ -505,14 +583,13 @@ const AdminManageEvents = () => {
                 <span>EVENT INFORMATION</span>
                 <h3>Event Details</h3>
               </div>
-      
+
               <button onClick={closeModal}>
                 <i className="bi bi-x-lg"></i>
               </button>
             </div>
-      
+
             <div className="admin-view-content">
-      
               <div className="admin-view-image-wrapper">
                 <img
                   className="admin-view-image"
@@ -526,61 +603,68 @@ const AdminManageEvents = () => {
                       "https://placehold.co/900x400?text=Event";
                   }}
                 />
-      
+
                 <span
                   className={`admin-event-status ${
-                    selectedEvent.bookingOpen ? "open" : "closed"
+                    selectedEvent.bookingOpen && !isEventExpired(selectedEvent)
+                      ? "open"
+                      : "closed"
                   }`}
                 >
                   <span></span>
-                  {selectedEvent.bookingOpen
-                    ? "Booking Open"
-                    : "Booking Closed"}
+                  {isEventExpired(selectedEvent)
+                    ? "Event Expired"
+                    : selectedEvent.bookingOpen
+                      ? "Booking Open"
+                      : "Booking Closed"}
                 </span>
               </div>
-      
+
               <div className="admin-view-title-section">
                 <div>
                   <span className="admin-event-category">
                     {selectedEvent.category || "Uncategorized"}
                   </span>
-      
+
                   <h3>{selectedEvent.title}</h3>
-      
-                  <p>{selectedEvent.shortDescription || "No short description available."}</p>
+
+                  <p>
+                    {selectedEvent.shortDescription ||
+                      "No short description available."}
+                  </p>
                 </div>
-      
+
                 <div className="admin-view-event-id">
                   <span>Event ID</span>
                   <strong>#{selectedEvent.id}</strong>
                 </div>
               </div>
-      
+
               <div className="admin-view-extra">
                 <h5>
                   <i className="bi bi-card-text"></i>
                   About This Event
                 </h5>
-      
+
                 <p>
-                  {selectedEvent.description || "No event description available."}
+                  {selectedEvent.description ||
+                    "No event description available."}
                 </p>
               </div>
-      
+
               <div className="admin-view-extra">
                 <h5>
                   <i className="bi bi-info-circle"></i>
                   Event Information
                 </h5>
-      
+
                 <div className="admin-view-grid">
-      
                   <div>
                     <i className="bi bi-calendar3"></i>
                     <span>Event Date</span>
                     <strong>{formatDate(selectedEvent.date)}</strong>
                   </div>
-      
+
                   <div>
                     <i className="bi bi-clock"></i>
                     <span>Event Time</span>
@@ -589,79 +673,72 @@ const AdminManageEvents = () => {
                       {selectedEvent.endTime || "N/A"}
                     </strong>
                   </div>
-      
+
                   <div>
                     <i className="bi bi-hourglass-split"></i>
                     <span>Duration</span>
                     <strong>{selectedEvent.duration || "N/A"}</strong>
                   </div>
-      
+
                   <div>
                     <i className="bi bi-geo-alt"></i>
                     <span>Location</span>
                     <strong>{selectedEvent.location || "N/A"}</strong>
                   </div>
-      
+
                   <div>
                     <i className="bi bi-building"></i>
                     <span>Venue</span>
                     <strong>{selectedEvent.venue || "N/A"}</strong>
                   </div>
-      
+
                   <div>
                     <i className="bi bi-pin-map"></i>
                     <span>Full Address</span>
                     <strong>{selectedEvent.address || "N/A"}</strong>
                   </div>
-      
+
                   <div>
                     <i className="bi bi-person-check"></i>
                     <span>Age Limit</span>
                     <strong>{selectedEvent.ageLimit || "N/A"}</strong>
                   </div>
-      
+
                   <div>
                     <i className="bi bi-people"></i>
                     <span>Total Capacity</span>
                     <strong>{selectedEvent.capacity ?? "N/A"}</strong>
                   </div>
-      
                 </div>
               </div>
-      
+
               <div className="admin-view-extra">
                 <h5>
                   <i className="bi bi-ticket-perforated"></i>
                   Ticket Information
                 </h5>
-      
+
                 <div className="admin-view-grid">
-      
                   <div>
                     <i className="bi bi-currency-rupee"></i>
                     <span>Starting Price</span>
                     <strong>
-                      {formatPrice(
-                        selectedEvent.price,
-                        selectedEvent.currency
-                      )}
+                      {formatPrice(selectedEvent.price, selectedEvent.currency)}
                     </strong>
                   </div>
-      
+
                   <div>
                     <i className="bi bi-ticket"></i>
                     <span>Available Tickets</span>
-                    <strong>
-                      {selectedEvent.availableTickets ?? "N/A"}
-                    </strong>
+                    <strong>{selectedEvent.availableTickets ?? "N/A"}</strong>
                   </div>
-      
+
                   <div>
                     <i className="bi bi-collection"></i>
                     <span>Total Capacity</span>
                     <strong>{selectedEvent.capacity ?? "N/A"}</strong>
                   </div>
-      
+
                   <div>
                     <i className="bi bi-calendar-check"></i>
                     <span>Booking Status</span>
@@ -671,29 +748,27 @@ const AdminManageEvents = () => {
                         : "Bookings Closed"}
                     </strong>
                   </div>
-      
                 </div>
-      
-                <h6 className="admin-view-subheading">Available Ticket Types</h6>
-      
+
+                <h6 className="admin-view-subheading">
+                  Available Ticket Types
+                </h6>
+
                 <div className="admin-view-ticket-list">
                   {selectedEvent.ticketTypes?.length ? (
                     selectedEvent.ticketTypes.map((ticket, index) => (
                       <div className="admin-view-ticket-card" key={index}>
                         <div>
                           <i className="bi bi-ticket-perforated"></i>
-      
+
                           <div>
                             <strong>{ticket.name}</strong>
                             <span>Ticket Type</span>
                           </div>
                         </div>
-      
+
                         <strong>
-                          {formatPrice(
-                            ticket.price,
-                            selectedEvent.currency
-                          )}
+                          {formatPrice(ticket.price, selectedEvent.currency)}
                         </strong>
                       </div>
                     ))
@@ -702,7 +777,7 @@ const AdminManageEvents = () => {
                   )}
                 </div>
               </div>
-      
+
               <div className="admin-view-extra">
                 <h5>
                   <i className="bi bi-stars"></i>
@@ -721,7 +796,7 @@ const AdminManageEvents = () => {
                   )}
                 </div>
               </div>
-      
+
               <div className="admin-view-extra">
                 <h5>
                   <i className="bi bi-building-check"></i>
@@ -740,42 +815,34 @@ const AdminManageEvents = () => {
                   )}
                 </div>
               </div>
-      
+
               <div className="admin-view-extra">
                 <h5>
                   <i className="bi bi-person-badge"></i>
                   Organizer Information
                 </h5>
-      
+
                 <div className="admin-view-grid">
-      
                   <div>
                     <i className="bi bi-person"></i>
                     <span>Organizer Name</span>
-                    <strong>
-                      {selectedEvent.organizer?.name || "N/A"}
-                    </strong>
+                    <strong>{selectedEvent.organizer?.name || "N/A"}</strong>
                   </div>
-      
+
                   <div>
                     <i className="bi bi-envelope"></i>
                     <span>Email Address</span>
-                    <strong>
-                      {selectedEvent.organizer?.email || "N/A"}
-                    </strong>
+                    <strong>{selectedEvent.organizer?.email || "N/A"}</strong>
                   </div>
-      
+
                   <div>
                     <i className="bi bi-telephone"></i>
                     <span>Contact Number</span>
-                    <strong>
-                      {selectedEvent.organizer?.phone || "N/A"}
-                    </strong>
+                    <strong>{selectedEvent.organizer?.phone || "N/A"}</strong>
                   </div>
-      
                 </div>
               </div>
-      
+
               <div className="admin-view-extra">
                 <h5>
                   <i className="bi bi-tags"></i>
@@ -794,29 +861,25 @@ const AdminManageEvents = () => {
                   )}
                 </div>
               </div>
-      
+
               <div className="admin-view-extra">
                 <h5>
                   <i className="bi bi-shield-check"></i>
                   Cancellation Policy
                 </h5>
-      
+
                 <p>
                   {selectedEvent.cancellationPolicy ||
                     "No cancellation policy provided."}
                 </p>
               </div>
-      
             </div>
-      
+
             <div className="admin-modal-footer">
-              <button
-                className="admin-modal-close-btn"
-                onClick={closeModal}
-              >
+              <button className="admin-modal-close-btn" onClick={closeModal}>
                 Close
               </button>
-      
+
               <button
                 className="admin-modal-edit-btn"
                 onClick={() => editEvent(selectedEvent)}
@@ -825,7 +888,6 @@ const AdminManageEvents = () => {
                 Edit Event
               </button>
             </div>
-      
           </div>
         </div>
       )}
@@ -841,15 +903,14 @@ const AdminManageEvents = () => {
                 <span>EVENT MANAGEMENT</span>
                 <h3>Edit Event</h3>
               </div>
-      
+
               <button type="button" onClick={closeModal}>
                 <i className="bi bi-x-lg"></i>
               </button>
             </div>
-      
+
             <form onSubmit={handleUpdate}>
               <div className="admin-edit-form">
-      
                 <div className="admin-edit-section full">
                   <h5>
                     <i className="bi bi-info-circle"></i>
@@ -857,7 +918,7 @@ const AdminManageEvents = () => {
                   </h5>
                   <p>Update the basic details of your event.</p>
                 </div>
-      
+
                 <div className="admin-edit-field full">
                   <label>Event Title</label>
                   <input
@@ -869,7 +930,7 @@ const AdminManageEvents = () => {
                     required
                   />
                 </div>
-      
+
                 <div className="admin-edit-field">
                   <label>Category</label>
                   <input
@@ -881,7 +942,7 @@ const AdminManageEvents = () => {
                     required
                   />
                 </div>
-      
+
                 <div className="admin-edit-field">
                   <label>Event Date</label>
                   <input
@@ -892,7 +953,7 @@ const AdminManageEvents = () => {
                     required
                   />
                 </div>
-      
+
                 <div className="admin-edit-field">
                   <label>Start Time</label>
                   <input
@@ -904,7 +965,7 @@ const AdminManageEvents = () => {
                     required
                   />
                 </div>
-      
+
                 <div className="admin-edit-field">
                   <label>End Time</label>
                   <input
@@ -915,7 +976,7 @@ const AdminManageEvents = () => {
                     placeholder="Example: 12:00 PM"
                   />
                 </div>
-      
+
                 <div className="admin-edit-field">
                   <label>Duration</label>
                   <input
@@ -926,7 +987,7 @@ const AdminManageEvents = () => {
                     placeholder="Example: 5 hours"
                   />
                 </div>
-      
+
                 <div className="admin-edit-field">
                   <label>Age Limit</label>
                   <input
@@ -937,7 +998,7 @@ const AdminManageEvents = () => {
                     placeholder="Example: 16+"
                   />
                 </div>
-      
+
                 <div className="admin-edit-section full">
                   <h5>
                     <i className="bi bi-geo-alt"></i>
@@ -945,7 +1006,7 @@ const AdminManageEvents = () => {
                   </h5>
                   <p>Update the event location and venue details.</p>
                 </div>
-      
+
                 <div className="admin-edit-field">
                   <label>Location</label>
                   <input
@@ -957,7 +1018,7 @@ const AdminManageEvents = () => {
                     required
                   />
                 </div>
-      
+
                 <div className="admin-edit-field">
                   <label>Venue</label>
                   <input
@@ -968,7 +1029,7 @@ const AdminManageEvents = () => {
                     placeholder="Enter venue name"
                   />
                 </div>
-      
+
                 <div className="admin-edit-field full">
                   <label>Full Address</label>
                   <input
@@ -979,7 +1040,7 @@ const AdminManageEvents = () => {
                     placeholder="Enter complete event address"
                   />
                 </div>
-      
+
                 <div className="admin-edit-section full">
                   <h5>
                     <i className="bi bi-ticket-perforated"></i>
@@ -987,7 +1048,7 @@ const AdminManageEvents = () => {
                   </h5>
                   <p>Manage ticket prices, availability and capacity.</p>
                 </div>
-      
+
                 <div className="admin-edit-field">
                   <label>Ticket Price</label>
                   <input
@@ -1000,7 +1061,7 @@ const AdminManageEvents = () => {
                     required
                   />
                 </div>
-      
+
                 <div className="admin-edit-field">
                   <label>Currency</label>
                   <select
@@ -1013,7 +1074,7 @@ const AdminManageEvents = () => {
                     <option value="EUR">EUR (€)</option>
                   </select>
                 </div>
-      
+
                 <div className="admin-edit-field">
                   <label>Total Capacity</label>
                   <input
@@ -1025,7 +1086,7 @@ const AdminManageEvents = () => {
                     placeholder="Enter total capacity"
                   />
                 </div>
-      
+
                 <div className="admin-edit-field">
                   <label>Available Tickets</label>
                   <input
@@ -1037,7 +1098,7 @@ const AdminManageEvents = () => {
                     placeholder="Enter available tickets"
                   />
                 </div>
-      
+
                 <div className="admin-edit-field full">
                   <label>Ticket Types</label>
                   <textarea
@@ -1051,7 +1112,7 @@ const AdminManageEvents = () => {
                     Enter one ticket per line using: Ticket Name | Price
                   </small>
                 </div>
-      
+
                 <div className="admin-edit-section full">
                   <h5>
                     <i className="bi bi-card-text"></i>
@@ -1059,7 +1120,7 @@ const AdminManageEvents = () => {
                   </h5>
                   <p>Update your event image and descriptions.</p>
                 </div>
-      
+
                 <div className="admin-edit-field full">
                   <label>Event Image URL</label>
                   <input
@@ -1070,7 +1131,7 @@ const AdminManageEvents = () => {
                     placeholder="Enter event image URL"
                   />
                 </div>
-      
+
                 <div className="admin-edit-field full">
                   <label>Short Description</label>
                   <textarea
@@ -1081,7 +1142,7 @@ const AdminManageEvents = () => {
                     placeholder="Enter a short event description"
                   />
                 </div>
-      
+
                 <div className="admin-edit-field full">
                   <label>Full Description</label>
                   <textarea
@@ -1092,7 +1153,7 @@ const AdminManageEvents = () => {
                     placeholder="Enter complete event description"
                   />
                 </div>
-      
+
                 <div className="admin-edit-section full">
                   <h5>
                     <i className="bi bi-stars"></i>
@@ -1100,7 +1161,7 @@ const AdminManageEvents = () => {
                   </h5>
                   <p>Manage event highlights and available facilities.</p>
                 </div>
-      
+
                 <div className="admin-edit-field full">
                   <label>Event Highlights</label>
                   <textarea
@@ -1108,11 +1169,13 @@ const AdminManageEvents = () => {
                     rows="4"
                     value={formData.highlights}
                     onChange={handleChange}
-                    placeholder={"Group workouts\nFitness demonstrations\nWellness activities"}
+                    placeholder={
+                      "Group workouts\nFitness demonstrations\nWellness activities"
+                    }
                   />
                   <small>Enter each highlight on a new line.</small>
                 </div>
-      
+
                 <div className="admin-edit-field full">
                   <label>Available Facilities</label>
                   <textarea
@@ -1124,7 +1187,7 @@ const AdminManageEvents = () => {
                   />
                   <small>Enter each facility on a new line.</small>
                 </div>
-      
+
                 <div className="admin-edit-field full">
                   <label>Event Tags</label>
                   <input
@@ -1136,7 +1199,7 @@ const AdminManageEvents = () => {
                   />
                   <small>Separate tags using commas.</small>
                 </div>
-      
+
                 <div className="admin-edit-section full">
                   <h5>
                     <i className="bi bi-person-badge"></i>
@@ -1144,7 +1207,7 @@ const AdminManageEvents = () => {
                   </h5>
                   <p>Update the event organizer's contact details.</p>
                 </div>
-      
+
                 <div className="admin-edit-field full">
                   <label>Organizer Name</label>
                   <input
@@ -1155,7 +1218,7 @@ const AdminManageEvents = () => {
                     placeholder="Enter organizer name"
                   />
                 </div>
-      
+
                 <div className="admin-edit-field">
                   <label>Organizer Email</label>
                   <input
@@ -1166,7 +1229,7 @@ const AdminManageEvents = () => {
                     placeholder="organizer@example.com"
                   />
                 </div>
-      
+
                 <div className="admin-edit-field">
                   <label>Organizer Phone</label>
                   <input
@@ -1177,7 +1240,7 @@ const AdminManageEvents = () => {
                     placeholder="+91 90000 10000"
                   />
                 </div>
-      
+
                 <div className="admin-edit-section full">
                   <h5>
                     <i className="bi bi-shield-check"></i>
@@ -1185,7 +1248,7 @@ const AdminManageEvents = () => {
                   </h5>
                   <p>Manage booking availability and cancellation policy.</p>
                 </div>
-      
+
                 <div className="admin-edit-field full">
                   <label className="admin-booking-toggle">
                     <input
@@ -1198,7 +1261,7 @@ const AdminManageEvents = () => {
                     Booking is Open
                   </label>
                 </div>
-      
+
                 <div className="admin-edit-field full">
                   <label>Cancellation Policy</label>
                   <textarea
@@ -1209,9 +1272,8 @@ const AdminManageEvents = () => {
                     placeholder="Enter cancellation policy"
                   />
                 </div>
-      
               </div>
-      
+
               <div className="admin-modal-footer">
                 <button
                   type="button"
@@ -1220,7 +1282,7 @@ const AdminManageEvents = () => {
                 >
                   Cancel
                 </button>
-      
+
                 <button type="submit" className="admin-modal-edit-btn">
                   <i className="bi bi-check2-circle"></i>
                   Save Changes
@@ -1232,6 +1294,6 @@ const AdminManageEvents = () => {
       )}
     </div>
   );
-};     
-    
+};
+
 export default AdminManageEvents;

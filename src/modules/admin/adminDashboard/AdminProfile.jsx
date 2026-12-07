@@ -6,7 +6,6 @@ import "../../../assets/AdminProfile.css";
 const AdminProfile = () => {
   const [admin, setAdmin] = useState(null);
   const [loginData, setLoginData] = useState(null);
-
   const [isEditing, setIsEditing] = useState(false);
 
   const [formData, setFormData] = useState({
@@ -18,11 +17,9 @@ const AdminProfile = () => {
   const fetchAdminDetails = async () => {
     try {
       const loginResponse = await API.get("/eventoraAdminLogin");
-
       const activeAdmin = loginResponse.data.find((item) =>
         item.isLoggedIn === true,
       );
-
       if (!activeAdmin) {
         toast.error("No logged-in admin found.");
         return;
@@ -31,7 +28,6 @@ const AdminProfile = () => {
       setLoginData(activeAdmin);
 
       const adminResponse = await API.get("/eventoraAdmin");
-
       const adminDetails = adminResponse.data.find((item) =>
         item.email?.trim().toLowerCase() === activeAdmin.email?.trim().toLowerCase(),
       );
@@ -40,7 +36,6 @@ const AdminProfile = () => {
         toast.error("Admin details not found.");
         return;
       }
-
       setAdmin(adminDetails);
 
       setFormData({
@@ -98,13 +93,11 @@ const AdminProfile = () => {
       });
 
       setAdmin((prev) => ({
-        ...prev,
-        ...updatedData,
+        ...prev, ...updatedData,
       }));
 
       setLoginData((prev) => ({
-        ...prev,
-        ...updatedData,
+        ...prev, ...updatedData,
       }));
 
       setIsEditing(false);
@@ -122,7 +115,6 @@ const AdminProfile = () => {
       email: admin.email || "",
       phone: admin.phone || "",
     });
-
     setIsEditing(false);
   };
 

@@ -1,0 +1,42 @@
+.eventora-chatbot {
+    font-family: "DM Sans", sans-serif;
+}
+
+/* Chatbot floating button */
+.eventora-chatbot .rcb-chat-button {
+    transition: all 0.3s ease;
+}
+
+.eventora-chatbot .rcb-chat-button:hover {
+    transform: translateY(-4px);
+}
+
+/* Chat window */
+.eventora-chatbot .rcb-chat-window {
+    border-radius: 20px !important;
+}
+
+/* Bot messages */
+.eventora-chatbot .rcb-bot-bubble {
+    line-height: 1.7;
+}
+
+/* User messages */
+.eventora-chatbot .rcb-user-bubble {
+    line-height: 1.7;
+}
+
+/* Chat options */
+.eventora-chatbot .rcb-bot-option {
+    transition: all 0.25s ease;
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+    .eventora-chatbot .rcb-chat-window {
+        width: calc(100vw - 24px) !important;
+        max-width: calc(100vw - 24px) !important;
+        right: 12px !important;
+        bottom: 80px !important;
+    }
+}
